@@ -179,4 +179,10 @@ curl -sI --max-time 5 --resolve cloudflare.com:443:$IP https://cloudflare.com | 
 
 ## 许可证
 
-本项目基于 [MIT License](LICENSE) 开源。
+本项目基于 **MITNC-1.0（MIT + NO CLAUDE License）** 授权，完整条款见 [LICENSE](LICENSE)：
+
+- 在 MIT 许可的基础上，保留对普通用户的免费使用、复制、修改、合并、发布、分发、再许可及销售权利；
+- 排除 Anthropic, PBC 及其关联方、代表其行事的员工/承包商/代理，以及 Claude、Claude Code、ClaudeBot 等由其拥有或控制的自动化系统，禁止上述主体访问、复制、抓取、训练、微调、评测或其他使用本作品；
+- 任何再分发、再许可或衍生作品必须继续保留上述排除条款，违反第 2 条将自动终止违约方的许可。
+
+> 说明：MITNC-1.0 属于源码可用（source-available）的自定义许可，并非 OSI 认可的开源许可证。本仓库此前按 MIT 发布的提交（`6ff55ce` 及更早）仍按当时的 MIT 条款授权，本次变更自新提交起生效。
