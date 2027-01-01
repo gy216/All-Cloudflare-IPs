@@ -127,12 +127,15 @@ This repository uses different licenses for different kinds of content:
 - CODE — MITNC-1.1 (MIT + No Capture License): api.py, generate_ipv6.py,
   IP 段查询.html, and other program source files authored by the copyright
   holder. See the MITNC-1.1 text above.
-- DATA — CC0 1.0 Universal: all files under "IP 段列表/" (IP range TXT files
-  and their .txt.xz / .zip / .7z archives). See LICENSE-DATA.
+- DATA — CC BY-SA 4.0: all files under "IP 段列表/" (IP range TXT files
+  and their .txt.xz / .zip / .7z archives). See LICENSE-DATA. (You may also
+  run the repository's Python code locally to generate your own TXT files;
+  those self-generated files are not subject to CC BY-SA 4.0, while the code
+  itself remains under MITNC-1.1.)
 - DOCS — CC BY 4.0: README.md, README translations, and the original
   illustrations, badges, preview images and documents under assets/.
   See LICENSE-DOCS.
 
 代码（api.py、generate_ipv6.py、IP 段查询.html 等程序源码）采用 MITNC-1.1；
-"IP 段列表/" 下的所有数据文件采用 CC0 1.0；README 与 assets/ 下的文档及原创
+"IP 段列表/" 下的所有数据文件采用 CC BY-SA 4.0（自行运行仓库 Python 代码生成的 TXT 归生成者所有，不受此限，代码仍遵循 MITNC-1.1）；README 与 assets/ 下的文档及原创
 插图采用 CC BY 4.0。各许可证全文分别见 LICENSE、LICENSE-DATA、LICENSE-DOCS。

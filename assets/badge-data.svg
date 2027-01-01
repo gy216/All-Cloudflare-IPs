@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="136" height="30" viewBox="0 0 136 30" role="img" aria-label="DATA: CC0-1.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="173" height="30" viewBox="0 0 173 30" role="img" aria-label="DATA: CC BY-SA 4.0">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0.10"/>
     </linearGradient>
   </defs>
-  <clipPath id="c"><rect width="136" height="30" rx="6"/></clipPath>
+  <clipPath id="c"><rect width="173" height="30" rx="6"/></clipPath>
   <g clip-path="url(#c)">
     <rect width="56" height="30" fill="#1f2937"/>
-    <rect x="56" width="80" height="30" fill="#2da44e"/>
-    <rect width="136" height="30" fill="url(#g)"/>
+    <rect x="56" width="117" height="30" fill="#2da44e"/>
+    <rect width="173" height="30" fill="url(#g)"/>
   </g>
-  <rect x="0.5" y="0.5" width="135" height="29" rx="5.5" fill="none" stroke="#000000" stroke-opacity="0.25"/>
+  <rect x="0.5" y="0.5" width="172" height="29" rx="5.5" fill="none" stroke="#000000" stroke-opacity="0.25"/>
   <g font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">
     <text x="28.0" y="20" fill="#cbd5e1">DATA</text>
-    <text x="96.0" y="20">CC0-1.0</text>
+    <text x="114.5" y="20">CC BY-SA 4.0</text>
   </g>
 </svg>

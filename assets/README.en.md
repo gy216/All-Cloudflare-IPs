@@ -9,7 +9,7 @@
   <img src="../assets/badge-ipv4.svg" alt="IPv4: 15 ranges · 1,524,706 IPs">
   <img src="../assets/badge-ipv6.svg" alt="IPv6: 7 ranges · 1.11×10³⁰ addresses">
   <img src="../assets/badge-license.svg" alt="Code license: MITNC-1.1">
-  <img src="../assets/badge-data.svg" alt="Data license: CC0-1.0">
+  <img src="../assets/badge-data.svg" alt="Data license: CC BY-SA 4.0">
   <img src="../assets/badge-docs.svg" alt="Docs license: CC BY 4.0">
   <img src="../assets/badge-deps.svg" alt="External dependencies: 0">
 </p>
@@ -55,7 +55,7 @@ This repository collects **official Cloudflare IPv4 / IPv6 range data**: **15 IP
 | `api.py` | ~21 KB | Local IP-check HTTP API (standard library only) returning Cloudflare membership, matched range, and every derivable property of an address |
 | `assets/` | ~320 KB | Banner, badges, tech-stack illustration, preview screenshot and translated READMEs used by the docs |
 | `LICENSE` | 9 KB | Full text of MITNC-1.1 (MIT + No Capture License) for code, incl. license-scope note |
-| `LICENSE-DATA` | 8 KB | Full text of the CC0 1.0 Universal dedication for data files under `IP 段列表/` |
+| `LICENSE-DATA` | 21 KB | Full text of CC BY-SA 4.0 (plus a note that self-generated TXT files are your own) for data files under `IP 段列表/` |
 | `LICENSE-DOCS` | 19 KB | Full text of CC BY 4.0 for README and documents/illustrations under `assets/` |
 
 The four files for each IP version have identical content; download whichever format you need. **Do not extract different archives into the same directory** — same-named files will overwrite each other.
@@ -493,7 +493,7 @@ This project uses different licenses for different kinds of content:
 | Content | Scope | License |
 | --- | --- | --- |
 | Code | Program source written by the author: `api.py`, `generate_ipv6.py`, `IP 段查询.html` | **MITNC-1.1** (MIT + No Capture License) · [LICENSE](../LICENSE) |
-| Data | All IP range TXT files and `.txt.xz` / `.zip` / `.7z` archives under `IP 段列表/` | **CC0 1.0** (public-domain dedication) · [LICENSE-DATA](../LICENSE-DATA) |
+| Data | All IP range TXT files and `.txt.xz` / `.zip` / `.7z` archives under `IP 段列表/` | **CC BY-SA 4.0** (Attribution-ShareAlike 4.0 International) · [LICENSE-DATA](../LICENSE-DATA) |
 | Docs & illustrations | `README.md`, and the original illustrations, badges, preview images and translated docs under `assets/` | **CC BY 4.0** (Attribution 4.0 International) · [LICENSE-DOCS](../LICENSE-DOCS) |
 
 ### Code: MITNC-1.1
@@ -511,13 +511,15 @@ This project is licensed under **MITNC-1.1 (MIT + No Capture License, SPDX: `Lic
 - Exclusion applies only to the triggering conduct of those entities and to cloud distributors, marketplaces or hosting intermediaries while hosting, fine-tuning, evaluating, operating or commercially distributing a triggering model/service, or supplying its training/evaluation data (never unrelated products, open-source teams or non-Excluded customer workloads). Safe harbors include publicly releasing unrestricted weights, narrow safeguards, legal/sanctions/export controls, one non-commercial pre-release/red-team window of up to 90 days, strictly internal models, academic peer-review checkpoints up to 180 days before publication, and single-client vertical models. Prospective rights resume automatically after 30 consecutive days of publicly verifiable cure;
 - Redistributed, sublicensed or derivative Covered Artifacts (including datasets, synthetic corpora, benchmarks and fine-tuned weights) must retain the copyright notice, the full license (Sections 1 and 2), the SPDX identifier and attribution/rights-management information, and remain subject to Section 2; breaching Section 1 or 2 terminates the breaching party's license.
 
-### Data: CC0 1.0
+### Data: CC BY-SA 4.0
 
 <p>
-  <img src="../assets/badge-data.svg" alt="Data license: CC0-1.0">
+  <img src="../assets/badge-data.svg" alt="Data license: CC BY-SA 4.0">
 </p>
 
-All IP range TXT files and their `.txt.xz` / `.zip` / `.7z` archives under `IP 段列表/` are dedicated to the public domain under **CC0 1.0 Universal** with no rights reserved: you may freely use, copy, modify and distribute them without attribution or permission. The data is compiled from Cloudflare's publicly published IP ranges; please comply with Cloudflare's applicable terms when using it.
+All IP range TXT files and their `.txt.xz` / `.zip` / `.7z` archives under `IP 段列表/` are licensed under **CC BY-SA 4.0**: the copyright remains with the author, and you may freely use, copy, modify and redistribute them (including commercially) as long as you give appropriate credit (the repository or author), link to the license, and indicate whether changes were made; if you distribute modified derivative data, it must remain under the same CC BY-SA 4.0 license. The data is compiled from Cloudflare's publicly published IP ranges; please comply with Cloudflare's applicable terms when using it.
+
+> **Do not want to comply with CC BY-SA 4.0?** You can run the Python code in this repository yourself (e.g. `python3 generate_ipv6.py --limit ...`, or expand the CIDR constants in `api.py` with your own script) to regenerate a TXT file locally — **the TXT file you generate yourself belongs to you, requires no authorization, and is not subject to CC BY-SA 4.0**. However, the code itself (`api.py`, `generate_ipv6.py`, `IP 段查询.html`, etc.) remains licensed under MITNC-1.1; comply with MITNC-1.1 when using the code.
 
 ### Docs & illustrations: CC BY 4.0
 
