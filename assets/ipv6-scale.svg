@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="IPv6 规模对比：IPv4 43 亿，Cloudflare IPv6 1.11×10^30，写成 txt 约 4.4×10^31 字节">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#131a24"/>
+    </linearGradient>
+    <linearGradient id="b4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f6feb"/>
+      <stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+    <linearGradient id="b6" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8957e5"/>
+      <stop offset="0.6" stop-color="#f6821f"/>
+      <stop offset="1" stop-color="#ffc078"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="278" rx="19" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif">
+    <text x="40" y="44" font-size="20" font-weight="800" fill="#e6edf3">IPv6 到底有多大？</text>
+    <text x="256" y="44" font-size="13" fill="#8b949e">同样是地址，差距比人和银河系还远……（横条为示意，非等比例）</text>
+    <line x1="40" y1="58" x2="1160" y2="58" stroke="#ffffff" stroke-opacity="0.08"/>
+
+    <!-- row 1 IPv4 -->
+    <text x="40" y="92" font-size="13.5" font-weight="600" fill="#e6edf3">整个 IPv4 地址空间</text>
+    <text x="40" y="112" font-size="11.5" fill="#8b949e">2³² ≈ 43 亿个</text>
+    <rect x="252" y="82" width="860" height="26" rx="13" fill="#0d1117" stroke="#ffffff" stroke-opacity="0.07"/>
+    <rect x="252" y="82" width="26" height="26" rx="13" fill="url(#b4)"/>
+    <text x="292" y="100" font-size="12" fill="#79c0ff">约 4,294,967,296 个 —— Cloudflare 的 IPv4 列表就是它的子集</text>
+
+    <!-- row 2 IPv6 -->
+    <text x="40" y="156" font-size="13.5" font-weight="600" fill="#e6edf3">Cloudflare IPv6</text>
+    <text x="40" y="176" font-size="11.5" fill="#8b949e">14 × 2⁹⁶ ≈ 1.11 × 10³⁰ 个</text>
+    <rect x="252" y="146" width="860" height="26" rx="13" fill="#0d1117" stroke="#ffffff" stroke-opacity="0.07"/>
+    <rect x="252" y="146" width="860" height="26" rx="13" fill="url(#b6)"/>
+    <text x="268" y="164" font-size="12" font-weight="700" fill="#ffffff">≈ 1,109,194,275,199,700,726,309,615,304,704 个地址</text>
+
+    <!-- row 3 txt -->
+    <text x="40" y="220" font-size="13.5" font-weight="600" fill="#e6edf3">全部写成 txt</text>
+    <text x="40" y="240" font-size="11.5" fill="#8b949e">每行最长 40 字节</text>
+    <rect x="252" y="210" width="860" height="26" rx="13" fill="#0d1117" stroke="#ffffff" stroke-opacity="0.07"/>
+    <rect x="252" y="210" width="860" height="26" rx="13" fill="#f6821f" fill-opacity="0.22" stroke="#f6821f" stroke-opacity="0.45"/>
+    <text x="268" y="228" font-size="12" font-weight="700" fill="#ffc078">≈ 4.4 × 10³¹ 字节 ≈ 4.4 × 10¹⁹ TB（远超人类现有存储总量）</text>
+
+    <text x="600" y="266" font-size="12.5" fill="#9fb0c3" text-anchor="middle">
+      按每秒写入 100 万行估算，需要约 3.5 × 10¹⁶ 年 ≈ 250 万倍宇宙年龄 → 所以请用 --limit / --cidr，或用 CIDR 列表直接匹配
+    </text>
+  </g>
+</svg>

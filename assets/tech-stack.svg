@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 244" width="1200" height="244" role="img" aria-label="技术栈：原生 HTML/CSS/JS、Python 3 标准库、xz/zip/7z、Markdown、Git 与 GitHub">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#131a24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="244" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="242" rx="19" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif">
+    <text x="40" y="46" font-size="20" font-weight="800" fill="#e6edf3">技术栈</text>
+    <text x="122" y="46" font-size="13" fill="#8b949e">没有框架，没有构建，没有 node_modules —— 打开就能用</text>
+    <line x1="40" y1="60" x2="1160" y2="60" stroke="#ffffff" stroke-opacity="0.08"/>
+
+    <!-- card 1 -->
+    <g transform="translate(40,78)">
+      <rect width="212" height="136" rx="14" fill="#161b22" stroke="#ffffff" stroke-opacity="0.09"/>
+      <rect x="18" y="18" width="44" height="44" rx="12" fill="#f6821f" fill-opacity="0.16" stroke="#f6821f" stroke-opacity="0.45"/>
+      <text x="40" y="47" font-size="17" font-weight="800" fill="#ffc078" text-anchor="middle" font-family="'SFMono-Regular',Consolas,monospace">&lt;/&gt;</text>
+      <text x="18" y="90" font-size="14.5" font-weight="700" fill="#e6edf3">HTML + CSS + JS</text>
+      <text x="18" y="112" font-size="12" fill="#8b949e">单文件网页，原生三件套</text>
+      <text x="18" y="128" font-size="12" fill="#8b949e">零依赖，双击即用</text>
+    </g>
+
+    <!-- card 2 -->
+    <g transform="translate(268,78)">
+      <rect width="212" height="136" rx="14" fill="#161b22" stroke="#ffffff" stroke-opacity="0.09"/>
+      <rect x="18" y="18" width="44" height="44" rx="12" fill="#3572A5" fill-opacity="0.22" stroke="#58a6ff" stroke-opacity="0.45"/>
+      <text x="40" y="46" font-size="15" font-weight="800" fill="#79c0ff" text-anchor="middle" font-family="'SFMono-Regular',Consolas,monospace">Py</text>
+      <text x="18" y="90" font-size="14.5" font-weight="700" fill="#e6edf3">Python 3</text>
+      <text x="18" y="112" font-size="12" fill="#8b949e">仅用标准库</text>
+      <text x="18" y="128" font-size="12" fill="#8b949e">IPv6 生成 · 校验示例</text>
+    </g>
+
+    <!-- card 3 -->
+    <g transform="translate(496,78)">
+      <rect width="212" height="136" rx="14" fill="#161b22" stroke="#ffffff" stroke-opacity="0.09"/>
+      <rect x="18" y="18" width="44" height="44" rx="12" fill="#8957e5" fill-opacity="0.22" stroke="#8957e5" stroke-opacity="0.55"/>
+      <text x="40" y="46" font-size="15" font-weight="800" fill="#d2a8ff" text-anchor="middle" font-family="'SFMono-Regular',Consolas,monospace">xz</text>
+      <text x="18" y="90" font-size="14.5" font-weight="700" fill="#e6edf3">xz / zip / 7z</text>
+      <text x="18" y="112" font-size="12" fill="#8b949e">同一份数据四种格式</text>
+      <text x="18" y="128" font-size="12" fill="#8b949e">380 KB ～ 2.0 MB</text>
+    </g>
+
+    <!-- card 4 -->
+    <g transform="translate(724,78)">
+      <rect width="212" height="136" rx="14" fill="#161b22" stroke="#ffffff" stroke-opacity="0.09"/>
+      <rect x="18" y="18" width="44" height="44" rx="12" fill="#2ea043" fill-opacity="0.18" stroke="#2ea043" stroke-opacity="0.5"/>
+      <text x="40" y="46" font-size="15" font-weight="800" fill="#7ee787" text-anchor="middle" font-family="'SFMono-Regular',Consolas,monospace">MD</text>
+      <text x="18" y="90" font-size="14.5" font-weight="700" fill="#e6edf3">Markdown</text>
+      <text x="18" y="112" font-size="12" fill="#8b949e">自述文件 · 使用文档</text>
+      <text x="18" y="128" font-size="12" fill="#8b949e">SVG 矢量插图</text>
+    </g>
+
+    <!-- card 5 -->
+    <g transform="translate(952,78)">
+      <rect width="208" height="136" rx="14" fill="#161b22" stroke="#ffffff" stroke-opacity="0.09"/>
+      <rect x="18" y="18" width="44" height="44" rx="12" fill="#f85149" fill-opacity="0.16" stroke="#f85149" stroke-opacity="0.45"/>
+      <text x="40" y="46" font-size="14" font-weight="800" fill="#ffa198" text-anchor="middle" font-family="'SFMono-Regular',Consolas,monospace">Git</text>
+      <text x="18" y="90" font-size="14.5" font-weight="700" fill="#e6edf3">Git + GitHub</text>
+      <text x="18" y="112" font-size="12" fill="#8b949e">版本管理 · 公开分发</text>
+      <text x="18" y="128" font-size="12" fill="#8b949e">MITNC-1.0 许可</text>
+    </g>
+  </g>
+</svg>

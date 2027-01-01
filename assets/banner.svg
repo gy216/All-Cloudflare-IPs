@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="All-Cloudflare-IPs —— Cloudflare 官方 IPv4 / IPv6 网段全集">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="0.55" stop-color="#101823"/>
+      <stop offset="1" stop-color="#1a1209"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.12" cy="0.05" r="0.65">
+      <stop offset="0" stop-color="#f6821f" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#f6821f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.92" cy="0.9" r="0.6">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity="0.07"/>
+    </pattern>
+    <linearGradient id="cloud" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="150">
+      <stop offset="0" stop-color="#ffc078"/>
+      <stop offset="1" stop-color="#f6821f"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6821f"/>
+      <stop offset="1" stop-color="#ffb457"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="24" fill="url(#dots)"/>
+  <rect width="1200" height="300" rx="24" fill="url(#glow1)"/>
+  <rect width="1200" height="300" rx="24" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="298" rx="23" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <!-- left copy -->
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif">
+    <rect x="60" y="34" width="264" height="28" rx="14" fill="#f6821f" fill-opacity="0.14" stroke="#f6821f" stroke-opacity="0.45"/>
+    <circle cx="78" cy="48" r="5" fill="#f6821f"/>
+    <text x="92" y="53" font-size="12.5" font-weight="700" fill="#ffc078" letter-spacing="1.6">CLOUDFLARE · IP DATASET</text>
+
+    <text x="58" y="132" font-size="60" font-weight="800" fill="#ffffff" letter-spacing="-1">All-<tspan fill="#f6821f">Cloudflare</tspan>-IPs</text>
+    <text x="62" y="166" font-size="17.5" fill="#9fb0c3">Cloudflare 官方 IPv4 / IPv6 网段全集 · 离线可查 · 多格式打包</text>
+
+    <rect x="60" y="204" width="286" height="56" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+    <rect x="60" y="220" width="4" height="24" rx="2" fill="#1f6feb"/>
+    <text x="78" y="225" font-size="11.5" font-weight="700" fill="#79c0ff" letter-spacing="1">IPv4</text>
+    <text x="78" y="246" font-size="16" font-weight="600" fill="#e6edf3">15 段 · 1,524,706 个 IP</text>
+
+    <rect x="360" y="204" width="330" height="56" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+    <rect x="360" y="220" width="4" height="24" rx="2" fill="#8957e5"/>
+    <text x="378" y="225" font-size="11.5" font-weight="700" fill="#d2a8ff" letter-spacing="1">IPv6</text>
+    <text x="378" y="246" font-size="16" font-weight="600" fill="#e6edf3">7 段 · 1.11 × 10³⁰ 个地址</text>
+
+    <rect x="704" y="204" width="226" height="56" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+    <rect x="704" y="220" width="4" height="24" rx="2" fill="#f6821f"/>
+    <text x="722" y="225" font-size="11.5" font-weight="700" fill="#ffc078" letter-spacing="1">LICENSE</text>
+    <text x="722" y="246" font-size="16" font-weight="600" fill="#e6edf3">MITNC-1.0 · NO CLAUDE</text>
+  </g>
+
+  <!-- right illustration: cloud + orbit -->
+  <g transform="translate(920,46)">
+    <circle cx="118" cy="104" r="100" fill="none" stroke="#f6821f" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 9"/>
+    <circle cx="118" cy="104" r="76" fill="none" stroke="#58a6ff" stroke-opacity="0.18" stroke-width="1.5"/>
+    <ellipse cx="118" cy="158" rx="112" ry="16" fill="#f6821f" opacity="0.12"/>
+
+    <g fill="url(#cloud)">
+      <circle cx="62" cy="94" r="32"/>
+      <circle cx="112" cy="74" r="44"/>
+      <circle cx="164" cy="92" r="34"/>
+      <rect x="62" y="90" width="102" height="44" rx="22"/>
+    </g>
+    <g fill="#ffffff" opacity="0.16">
+      <circle cx="112" cy="64" r="22"/>
+      <circle cx="96" cy="72" r="16"/>
+    </g>
+
+    <!-- orbit dots -->
+    <circle cx="18" cy="68" r="4.5" fill="#58a6ff"/>
+    <circle cx="214" cy="72" r="4.5" fill="#3fb950"/>
+    <circle cx="188" cy="170" r="4" fill="#f6821f"/>
+    <g font-family="'SFMono-Regular',Consolas,monospace" font-size="10.5" fill="#8b949e">
+      <text x="0" y="56">104.16.132.229</text>
+      <text x="150" y="190">2606:4700::1</text>
+    </g>
+  </g>
+</svg>

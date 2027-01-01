@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="30" viewBox="0 0 178 30" role="img" aria-label="IPv6 地址: 1.11×10³⁰">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <clipPath id="c"><rect width="178" height="30" rx="6"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="85" height="30" fill="#1f2937"/>
+    <rect x="85" width="93" height="30" fill="#8957e5"/>
+    <rect width="178" height="30" fill="url(#g)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="177" height="29" rx="5.5" fill="none" stroke="#000000" stroke-opacity="0.25"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">
+    <text x="42.5" y="20" fill="#cbd5e1">IPv6 地址</text>
+    <text x="131.5" y="20">1.11×10³⁰</text>
+  </g>
+</svg>
