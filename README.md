@@ -103,6 +103,49 @@
 | `2a06:98c0::/29` | 2⁹⁹ | 2a06:98c0:: ～ 2a06:98c7:ffff:ffff:ffff:ffff:ffff:ffff |
 | `2c0f:f248::/32` | 2⁹⁶ | 2c0f:f248:: ～ 2c0f:f248:ffff:ffff:ffff:ffff:ffff:ffff |
 
+## 🏢 IP 是哪个机房的？——光看 IP 判断不了
+
+> **结论先说：无法根据一个 IP 判断它属于哪个机房 / 数据中心。** 本仓库的网段列表只能告诉你「这个 IP 属于 Cloudflare」，不能告诉你它在哪个城市、哪栋楼。同一个 Cloudflare IP，从不同网络、不同时间去访问，落到的机房可能完全不同。
+
+<p align="center">
+  <img src="assets/anycast.svg" alt="Anycast 与 BGP 示意图：同一个 IP 前缀在全球多个机房同时宣告，客户端请求被 BGP 路由到其中一个机房" width="100%">
+</p>
+
+### 为什么无法判断？Anycast + BGP
+
+- Cloudflare 使用 **Anycast（任播）** 网络：同一个 IP 前缀（例如 `104.16.0.0/13`）会被全球大量边缘机房**同时用 BGP 宣告**。并不是「一个 IP 固定放在某一台机器 / 某个机房」，而是「同一个 IP 在很多机房都能被接住」；更准确地说，是很多机器同时宣告同一批 IP，而不是一台机器「拥有」很多 IP。
+- 你的请求具体去哪个机房，由你的运营商（ISP）依据 **BGP 路由** 选择：通常选网络层面最近 / 最优的节点，受运营商互联与对等关系、网络拥塞、Cloudflare 流量工程等因素影响，**不一定是地理上最近的机房**，也可能跨省甚至跨国。
+- 因此「IP → 机房」并不存在固定的对应关系：同一个 IP 对不同用户、在不同时间可能由不同机房处理；同一个机房也会同时服务大量不同的 Cloudflare IP。所以本仓库无法（也没有必要）为每个 IP 标注机房。
+
+### 那怎么知道自己这次落到了哪个机房？
+
+能查的是「**你这次请求**被哪个机房处理」，而不是这个 IP 的固定归属：
+
+1. 访问任意由 Cloudflare 代理的域名下的 `/cdn-cgi/trace`（注意正确路径是 `/cdn-cgi/trace`，网上常见写成 `/cgi-bin` 是误传）：
+   ```bash
+   curl -s https://www.cloudflare.com/cdn-cgi/trace | grep colo
+   # 输出示例：colo=LAX
+   ```
+   也可以换成你自己的 Cloudflare 域名：`https://你的域名/cdn-cgi/trace`。返回的 `colo=` 后面就是**三字机房代码**，使用的是 IATA 机场三字码。
+2. 或者直接看响应头里的 `cf-ray`，末尾三字同样是机房代码：
+   ```bash
+   curl -sI https://www.cloudflare.com | grep -i cf-ray
+   # 输出示例：cf-ray: 8a1b2c3d4e5f6a7b-LAX
+   ```
+3. 拿这三字码去搜索（IATA 机场代码表、维基百科或搜索引擎均可），就能知道对应的城市 / 地区。常见示例：
+
+   | colo 代码 | 对应机场 / 地区 |
+   | --- | --- |
+   | `SJC` | 美国圣何塞（San Jose） |
+   | `LAX` | 美国洛杉矶（Los Angeles） |
+   | `HKG` | 中国香港（Hong Kong） |
+   | `NRT` | 日本东京成田（Narita） |
+   | `SIN` | 新加坡（Singapore） |
+   | `FRA` | 德国法兰克福（Frankfurt） |
+   | `LHR` | 英国伦敦希思罗（London Heathrow） |
+
+> 提醒：`colo` 只代表**这一次**从你的网络出去被路由到的机房，换网络、换时间段都可能变化（同一用户连续请求也可能落到不同机房）；Cloudflare 不支持为普通站点指定或固定某个机房。另外 `trace` 返回的 `ip=` 是你自己的出口 IP，不是被查询的目标 IP。`api.py` 也不提供机房字段，因为从 IP 本身确实算不出来。
+
 ## 📄 数据格式
 
 ### IPv4：逐地址枚举
