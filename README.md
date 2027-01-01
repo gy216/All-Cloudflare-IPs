@@ -24,14 +24,14 @@
 | 路径 | 大小 | 说明 |
 | --- | --- | --- |
 | `IP 段查询.html` | 约 17 KB | 单文件网页工具，输入 IPv4 或 IPv6 即可判断是否属于 Cloudflare 官方网段，纯本地计算、不联网上传 |
-| `IP 段列表/CF IP 段上所有的 ip.txt` | 21 MB | IPv4 纯文本完整列表（1,524,706 条 IP，含注释与空行共 1,524,736 行） |
-| `IP 段列表/CF IP 段上所有的 ip.txt.xz` | 381 KB | 同一份 IPv4 txt 的 xz 压缩包（解压后得到 `.txt`） |
-| `IP 段列表/CF IP 段上所有的 ip.zip` | 2.0 MB | 同一份 IPv4 txt 的 zip 压缩包 |
-| `IP 段列表/CF IP 段上所有的 ip.7z` | 396 KB | 同一份 IPv4 txt 的 7z 压缩包（压缩率最高） |
-| `IP 段列表/CF IPv6 段列表.txt` | 967 B | IPv6 网段列表（7 个 CIDR，含数量与起止范围注释） |
-| `IP 段列表/CF IPv6 段列表.txt.xz` | 260 B | 同一份 IPv6 txt 的 xz 压缩包 |
-| `IP 段列表/CF IPv6 段列表.zip` | 413 B | 同一份 IPv6 txt 的 zip 压缩包 |
-| `IP 段列表/CF IPv6 段列表.7z` | 342 B | 同一份 IPv6 txt 的 7z 压缩包 |
+| `IP 段列表/IPv4/CF IPv4 段列表.txt` | 21 MB | IPv4 纯文本完整列表（1,524,706 条 IP，含注释与空行共 1,524,736 行） |
+| `IP 段列表/IPv4/CF IPv4 段列表.txt.xz` | 373 KB | 同一份 IPv4 txt 的 xz 压缩包（解压后得到 `.txt`） |
+| `IP 段列表/IPv4/CF IPv4 段列表.zip` | 2.9 MB | 同一份 IPv4 txt 的 zip 压缩包 |
+| `IP 段列表/IPv4/CF IPv4 段列表.7z` | 395 KB | 同一份 IPv4 txt 的 7z 压缩包（压缩率最高） |
+| `IP 段列表/IPv6/CF IPv6 段列表.txt` | 967 B | IPv6 网段列表（7 个 CIDR，含数量与起止范围注释） |
+| `IP 段列表/IPv6/CF IPv6 段列表.txt.xz` | 260 B | 同一份 IPv6 txt 的 xz 压缩包 |
+| `IP 段列表/IPv6/CF IPv6 段列表.zip` | 413 B | 同一份 IPv6 txt 的 zip 压缩包 |
+| `IP 段列表/IPv6/CF IPv6 段列表.7z` | 342 B | 同一份 IPv6 txt 的 7z 压缩包 |
 | `generate_ipv6.py` | 约 12 KB | 本地逐地址生成 IPv6 列表的 Python 脚本（完整生成体量天文级，务必先看下文警告） |
 | `api.py` | 约 21 KB | 本地 IP 判断 HTTP API（仅用标准库），返回是否 Cloudflare、归属网段及地址的全部可推导属性 |
 | `assets/` | 约 320 KB | README 使用的横幅、徽章、技术栈插图与检测页预览图 |
@@ -241,20 +241,20 @@ curl -s -X POST 'http://127.0.0.1:8000/api/v1/check-batch' \
 
 ```bash
 # IPv4 纯文本（约 21 MB，适合程序处理）
-curl -L -o cf-ips.txt "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IP%20%E6%AE%B5%E4%B8%8A%E6%89%80%E6%9C%89%E7%9A%84%20ip.txt"
+curl -L -o cf-ips.txt "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv4/CF%20IPv4%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt"
 
 # IPv4 压缩版（任选其一，体积小得多）
-curl -L -o cf-ips.txt.xz  "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IP%20%E6%AE%B5%E4%B8%8A%E6%89%80%E6%9C%89%E7%9A%84%20ip.txt.xz"
-curl -L -o cf-ips.zip    "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IP%20%E6%AE%B5%E4%B8%8A%E6%89%80%E6%9C%89%E7%9A%84%20ip.zip"
-curl -L -o cf-ips.7z     "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IP%20%E6%AE%B5%E4%B8%8A%E6%89%80%E6%9C%89%E7%9A%84%20ip.7z"
+curl -L -o cf-ips.txt.xz  "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv4/CF%20IPv4%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt.xz"
+curl -L -o cf-ips.zip    "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv4/CF%20IPv4%20%E6%AE%B5%E5%88%97%E8%A1%A8.zip"
+curl -L -o cf-ips.7z     "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv4/CF%20IPv4%20%E6%AE%B5%E5%88%97%E8%A1%A8.7z"
 
 # IPv6 网段列表（纯文本）
-curl -L -o cf-ipv6.txt "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt"
+curl -L -o cf-ipv6.txt "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv6/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt"
 
 # IPv6 压缩版（任选其一）
-curl -L -o cf-ipv6.txt.xz  "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt.xz"
-curl -L -o cf-ipv6.zip    "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.zip"
-curl -L -o cf-ipv6.7z     "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.7z"
+curl -L -o cf-ipv6.txt.xz  "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv6/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt.xz"
+curl -L -o cf-ipv6.zip    "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv6/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.zip"
+curl -L -o cf-ipv6.7z     "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv6/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.7z"
 ```
 
 也可以用 `wget`，或在仓库网页中打开对应文件，点击右上角 **Download raw file**（IPv4 大文件页面无法在线预览属正常现象）。
@@ -263,11 +263,11 @@ curl -L -o cf-ipv6.7z     "https://raw.githubusercontent.com/gy216/All-Cloudflar
 
 ```bash
 xz -d cf-ips.txt.xz        # 得到 cf-ips.txt
-unzip cf-ips.zip           # 得到「CF IP 段上所有的 ip.txt」
-7z x cf-ips.7z             # 得到「CF IP 段上所有的 ip.txt」（需安装 p7zip-full / 7-Zip）
+unzip cf-ips.zip           # 得到「CF IPv4 段列表.txt」
+7z x cf-ips.7z             # 得到「CF IPv4 段列表.txt」（需安装 p7zip-full / 7-Zip）
 ```
 
-IPv6 压缩包用法相同，解压后得到 `CF IPv6 段列表.txt`。
+IPv6 压缩包用法相同，解压后得到 `CF IPv6 段列表.txt`。`IP 段列表/` 下按协议分为 `IPv4/` 与 `IPv6/` 两个子文件夹，同名文件的四种格式内容完全一致。
 
 ### 5. ⚠️ 生成包含「全部 IPv6 地址」的 txt（务必谨慎）
 
@@ -306,7 +306,7 @@ python3 generate_ipv6.py --help
 
 - 默认都会在终端要求输入 `YES` 确认（包括 `--limit` 模式）；脚本或自动化场景可加 `--yes` 跳过确认。
 - 生成过程流式写入，不会占用大量内存；运行中可按 `Ctrl+C` 中断，已写入的内容会保留，终端会显示已写行数、文件大小和输出路径。
-- 默认文件名与 IPv4 列表命名风格对应（`CF IP 段上所有的 ip.txt` → `CF IPv6 段上所有的 ip.txt`）。仓库**不包含**这个完整文件（体积原因，且无法生成完），只能在本地运行脚本得到。
+- 默认输出文件名为 `CF IPv6 段上所有的 ip.txt`（表示逐地址生成的完整 IPv6 文件，与仓库里 CIDR 格式的 `CF IPv6 段列表.txt` 区分开）。仓库**不包含**这个完整文件（体积原因，且无法生成完），只能在本地运行脚本得到。
 - 仓库直接提供的 `CF IPv6 段列表.txt` 仍是 7 行 CIDR 列表；日常做网段匹配、防火墙放行、判断 IP 归属时请优先用它，无需生成逐地址文件。
 
 ### 6. 常用取用技巧
@@ -342,8 +342,8 @@ import random
 import urllib.request
 
 BASE = "https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/"
-URL_V4 = BASE + "IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IP%20%E6%AE%B5%E4%B8%8A%E6%89%80%E6%9C%89%E7%9A%84%20ip.txt"
-URL_V6 = BASE + "IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt"
+URL_V4 = BASE + "IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv4/CF%20IPv4%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt"
+URL_V6 = BASE + "IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv6/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt"
 
 def load_lines(url):
     text = urllib.request.urlopen(url, timeout=60).read().decode("utf-8")
