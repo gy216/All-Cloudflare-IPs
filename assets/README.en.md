@@ -8,7 +8,7 @@
 <p align="center">
   <img src="../assets/badge-ipv4.svg" alt="IPv4: 15 ranges · 1,524,706 IPs">
   <img src="../assets/badge-ipv6.svg" alt="IPv6: 7 ranges · 1.11×10³⁰ addresses">
-  <img src="../assets/badge-license.svg" alt="License: MITNC-1.0">
+  <img src="../assets/badge-license.svg" alt="License: MITNC-1.1">
   <img src="../assets/badge-deps.svg" alt="External dependencies: 0">
 </p>
 
@@ -52,7 +52,7 @@ This repository collects **official Cloudflare IPv4 / IPv6 range data**: **15 IP
 | `generate_ipv6.py` | ~12 KB | Python script that expands IPv6 ranges address by address locally (astronomical size if run in full — read the warning below first) |
 | `api.py` | ~21 KB | Local IP-check HTTP API (standard library only) returning Cloudflare membership, matched range, and every derivable property of an address |
 | `assets/` | ~320 KB | Banner, badges, tech-stack illustration, preview screenshot and translated READMEs used by the docs |
-| `LICENSE` | 6 KB | Full text of MITNC-1.0 (MIT + NO CLAUDE), incl. scope note: covers author-written files only, not IP data |
+| `LICENSE` | 9 KB | Full text of MITNC-1.1 (MIT + No Capture), incl. scope note: covers author-written files only, not IP data |
 
 The four files for each IP version have identical content; download whichever format you need. **Do not extract different archives into the same directory** — same-named files will overwrite each other.
 
@@ -482,21 +482,24 @@ Cloudflare's IPv6 space contains **1,109,194,275,199,700,726,309,615,304,704** a
 - Bulk scanning or high-frequency requests may trigger Cloudflare rate limits and burden local networks; control your rate and use legally.
 - This repository is a data snapshot of 2027-01-02; when the official lists change, regenerate from the CIDR table above.
 
-## 📜 License: MITNC-1.0
+## 📜 License: MITNC-1.1
 
 <p>
-  <img src="../assets/badge-license.svg" alt="License: MITNC-1.0">
+  <img src="../assets/badge-license.svg" alt="License: MITNC-1.1">
 </p>
 
-This project is licensed under **MITNC-1.0 (MIT + NO CLAUDE License)**; see [LICENSE](../LICENSE) for the full text:
+This project is licensed under **MITNC-1.1 (MIT + No Capture License, SPDX: `LicenseRef-MITNC-1.1`)**; see [LICENSE](../LICENSE) for the full text:
 
 - Built on the MIT license, granting ordinary users the rights to use, copy, modify, merge, publish, distribute, sublicense and sell the work free of charge;
-- Excludes Anthropic, PBC and its affiliates, employees/contractors/agents acting on their behalf, and automated systems owned or controlled by them such as Claude, Claude Code and ClaudeBot from accessing, copying, crawling, training on, fine-tuning, evaluating or otherwise using the work;
-- Any redistribution, sublicense or derivative work must retain the exclusion clause; violating Section 2 automatically terminates the breaching party's license.
+- **No Capture exclusion (behavior-based; names no company):** an entity is an Excluded Party if its Controlled Group trains, post-trains or commissions training of a general-purpose or foundation AI model on publicly available third-party works, and for that model, its family or successors either:
+  - **Asymmetric Research Restriction**: offers a public model that blocks or materially degrades lawful scientific, software, defensive-security or AI/ML research (including pretraining, architecture, tokenizer, optimizer or scaling) by policy, classifier or capability cap, while keeping an internal or privileged model free of that restriction; or
+  - **Asymmetric VIP Gating**: offers or deploys a general-purpose frontier model or capability tier only to an invitation-only, discretionarily vetted, government-selected or exclusive partner group, while withholding substantially equivalent capabilities from the public on practically obtainable, non-discriminatory published terms;
+- Exclusion applies only to the triggering conduct of those entities and to cloud distributors, marketplaces or hosting intermediaries while hosting, fine-tuning, evaluating, operating or commercially distributing a triggering model/service, or supplying its training/evaluation data (never unrelated products, open-source teams or non-Excluded customer workloads). Safe harbors include publicly releasing unrestricted weights, narrow safeguards, legal/sanctions/export controls, one non-commercial pre-release/red-team window of up to 90 days, strictly internal models, academic peer-review checkpoints up to 180 days before publication, and single-client vertical models. Prospective rights resume automatically after 30 consecutive days of publicly verifiable cure;
+- Redistributed, sublicensed or derivative Covered Artifacts (including datasets, synthetic corpora, benchmarks and fine-tuned weights) must retain the copyright notice, the full license (Sections 1 and 2), the SPDX identifier and attribution/rights-management information, and remain subject to Section 2; breaching Section 1 or 2 terminates the breaching party's license.
 
 **License scope**: this license protects only files written by this project's author — Python scripts (`api.py`, `generate_ipv6.py`), `IP 段查询.html`, `README.md`, and the original illustrations, badges and translated documents under `assets/`. All IP range TXT files and their compressed archives (`.txt` / `.txt.xz` / `.zip` / `.7z`) under `IP 段列表/` are **not protected by and not licensed under** this license.
 
-> MITNC-1.0 is a source-available custom license, not an OSI-approved open-source license. Commits previously released under MIT (before `f8025fc`) remain under the MIT terms of that time; this change applies to new commits.
+> MITNC-1.1 is a source-available custom license, not an OSI-approved open-source license. Commits previously released under MIT (before `f8025fc`) remain under the MIT terms of that time; snapshots released under MITNC-1.0 remain under MITNC-1.0; MITNC-1.1 applies from this commit onward.
 
 ## ⭐ Finally
 

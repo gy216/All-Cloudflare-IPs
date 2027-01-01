@@ -5,7 +5,7 @@
 <p align="center">
   <img src="assets/badge-ipv4.svg" alt="IPv4：15 段 · 1,524,706 个 IP">
   <img src="assets/badge-ipv6.svg" alt="IPv6：7 段 · 1.11×10³⁰ 个地址">
-  <img src="assets/badge-license.svg" alt="License：MITNC-1.0">
+  <img src="assets/badge-license.svg" alt="License：MITNC-1.1">
   <img src="assets/badge-deps.svg" alt="外部依赖：0">
 </p>
 
@@ -51,7 +51,7 @@
 | `assets/` | 约 400 KB | README 使用的横幅、徽章、技术栈插图、检测页预览图，以及英文 / 日文翻译 README |
 | `assets/README.en.md` | 约 30 KB | English README（AI 翻译，可能滞后于中文版） |
 | `assets/README.ja.md` | 约 36 KB | 日本語 README（AI 翻訳、中国語版より遅れる場合あり） |
-| `LICENSE` | 6 KB | MITNC-1.0（MIT + NO CLAUDE）许可证全文（含许可范围说明：仅保护作者原创文件，不含 IP 数据） |
+| `LICENSE` | 9 KB | MITNC-1.1（MIT + No Capture）许可证全文（含许可范围说明：仅保护作者原创文件，不含 IP 数据） |
 
 同一 IP 版本的四个文件内容完全一致，按需选择一种下载即可；**不要重复解压到同一目录**，会互相覆盖同名文件。
 
@@ -481,21 +481,24 @@ Cloudflare IPv6 共 **1,109,194,275,199,700,726,309,615,304,704** 个地址；�
 - 批量扫描或高频请求可能触发 Cloudflare 限流，也可能给本地网络带来负担，请控制速率、合法使用。
 - 仓库内为 2027-01-02 的数据快照；官方列表更新后，可依据上表 CIDR 自行重新生成。
 
-## 📜 授权协议：MITNC-1.0
+## 📜 授权协议：MITNC-1.1
 
 <p>
-  <img src="assets/badge-license.svg" alt="License：MITNC-1.0">
+  <img src="assets/badge-license.svg" alt="License：MITNC-1.1">
 </p>
 
-本项目基于 **MITNC-1.0（MIT + NO CLAUDE License）** 授权，完整条款见 [LICENSE](LICENSE)：
+本项目基于 **MITNC-1.1（MIT + No Capture License，SPDX：`LicenseRef-MITNC-1.1`）** 授权，完整条款见 [LICENSE](LICENSE)：
 
 - 在 MIT 许可的基础上，保留对普通用户的免费使用、复制、修改、合并、发布、分发、再许可及销售权利；
-- 排除 Anthropic, PBC 及其关联方、代表其行事的员工/承包商/代理，以及 Claude、Claude Code、ClaudeBot 等由其拥有或控制的自动化系统，禁止上述主体访问、复制、抓取、训练、微调、评测或其他使用本作品；
-- 任何再分发、再许可或衍生作品必须继续保留上述排除条款，违反第 2 条将自动终止违约方的许可。
+- **No Capture 排除条款（按行为判定，不点名任何公司）**：若某实体及其控制集团用公开的第三方作品训练 / 后训练 / 委托训练通用或基础 AI 模型，并且对该模型或其家族、后续版本存在以下任一行为，则该实体属于排除对象：
+  - **不对称研究限制**：公开模型通过策略、分类器或能力上限阻止或实质削弱合法的科研、软件、防御性安全或 AI/ML 研究（含预训练、架构、分词器、优化器、扩展规律等），而内部或特权模型不受该限制；
+  - **不对称 VIP 门控**：将通用前沿模型或能力档位仅向邀请制、任意审核、政府挑选或独家伙伴提供，却不以可实际获得的非歧视公开条款向公众提供实质等价的能力；
+- 排除范围仅针对上述主体的相关行为，以及为其托管、微调、评测、运行或商业分发触发该等限制的模型 / 服务、或向其提供训练 / 评测数据的云服务商、应用市场与托管中介（不影响其无关产品、开源团队或非排除客户负载）；并设有安全港（公开无限制权重、窄范围安全措施、法律 / 制裁 / 出口管制、最多 90 天的非商业预发布 / 红队窗口、严格内部模型、发表前 180 天内的学术同行评审检查点、单客户垂直模型等）；停止触发行为并公开可验证地连续改正 30 天后，前瞻性授权自动恢复；
+- 再分发、再许可或衍生作品（Covered Artifacts，含数据集、合成语料、基准测试、微调权重等）须保留版权声明、完整许可证（含第 1、2 条）、SPDX 标识与归属 / 权利管理信息，并继续受第 2 条约束；违反第 1 或第 2 条将终止违约方的许可。
 
 **许可范围**：本许可证仅保护本项目作者自行编写的文件——Python 脚本（`api.py`、`generate_ipv6.py`）、`IP 段查询.html`、`README.md` 以及 `assets/` 下的原创插图、徽章与翻译文档等；`IP 段列表/` 下所有 IP 段 TXT 文件及其压缩文件（`.txt` / `.txt.xz` / `.zip` / `.7z`）**不受本许可证保护**，不在本许可证授权范围内。
 
-> 说明：MITNC-1.0 属于源码可用（source-available）的自定义许可，并非 OSI 认可的开源许可证。本仓库此前按 MIT 发布的提交（`f8025fc` 之前）仍按当时的 MIT 条款授权，本次变更自新提交起生效。
+> 说明：MITNC-1.1 属于源码可用（source-available）的自定义许可，并非 OSI 认可的开源许可证。本仓库此前按 MIT 发布的提交（`f8025fc` 之前）仍按当时的 MIT 条款授权；按 MITNC-1.0 发布的快照仍适用 MITNC-1.0；自本次提交起适用 MITNC-1.1。
 
 ## ⭐ 最后
 
