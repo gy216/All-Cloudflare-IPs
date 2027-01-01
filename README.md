@@ -6,12 +6,11 @@
   <img src="assets/badge-ipv4.svg" alt="IPv4：15 段 · 1,524,706 个 IP">
   <img src="assets/badge-ipv6.svg" alt="IPv6：7 段 · 1.11×10³⁰ 个地址">
   <img src="assets/badge-license.svg" alt="License：MITNC-1.0">
-  <img src="assets/badge-techdebt.svg" alt="技术债：0.00%（乐观）">
   <img src="assets/badge-deps.svg" alt="外部依赖：0">
 </p>
 
 <p align="center">
-  <b>Cloudflare 官方 IPv4 / IPv6 网段全集</b> · 离线可查 · 多格式打包 · 零依赖 · 自带一个有点好玩的检测页
+  <b>Cloudflare 官方 IPv4 / IPv6 网段全集</b> · 离线可查 · 多格式打包 · 零依赖 · 自带一个有点好玩的检测页和本地 API
 </p>
 
 > 数据快照时间：2027-01-02　|　包含 IPv4 与 IPv6　|　仅供学习与技术参考，非 Cloudflare 官方项目
@@ -34,7 +33,8 @@
 | `IP 段列表/CF IPv6 段列表.zip` | 413 B | 同一份 IPv6 txt 的 zip 压缩包 |
 | `IP 段列表/CF IPv6 段列表.7z` | 342 B | 同一份 IPv6 txt 的 7z 压缩包 |
 | `generate_ipv6.py` | 约 12 KB | 本地逐地址生成 IPv6 列表的 Python 脚本（完整生成体量天文级，务必先看下文警告） |
-| `assets/` | 约 300 KB | README 使用的横幅、徽章、技术栈插图与检测页预览图 |
+| `api.py` | 约 21 KB | 本地 IP 判断 HTTP API（仅用标准库），返回是否 Cloudflare、归属网段及地址的全部可推导属性 |
+| `assets/` | 约 320 KB | README 使用的横幅、徽章、技术栈插图与检测页预览图 |
 | `LICENSE` | 5 KB | MITNC-1.0（MIT + NO CLAUDE）许可证全文 |
 
 同一 IP 版本的四个文件内容完全一致，按需选择一种下载即可；**不要重复解压到同一目录**，会互相覆盖同名文件。
@@ -55,6 +55,7 @@
 
 - **检测页**：纯 HTML + CSS + 原生 JavaScript，无框架、无构建步骤、无 `node_modules`，一个文件 17 KB。
 - **生成脚本**：`generate_ipv6.py` 只用 Python 3 标准库（`ipaddress`、`argparse`、`shutil` 等）。
+- **本地 API**：`api.py` 只用标准库（`http.server` / `ThreadingHTTPServer`），无需 Flask / FastAPI，一条命令把仓库变成 IP 查询服务。
 - **数据打包**：同一份 txt 同时提供 xz、zip、7z 三种格式，最小仅 260 B（IPv6） / 381 KB（IPv4）。
 - **文档**：Markdown + 手写 SVG 插图，不依赖外部图床，离线也能完整显示。
 
@@ -138,7 +139,7 @@ IPv6 单个 `/32` 网段就包含 2⁹⁶ ≈ 7.9 × 10²⁸ 个地址，**全�
 ...
 ```
 
-如果确实需要在本地把 IPv6 地址**逐个展开**成 txt，可使用仓库根目录的 `generate_ipv6.py`，但请务必先阅读下文第 4 节「生成包含全部 IPv6 地址的 txt」中的警告。
+如果确实需要在本地把 IPv6 地址**逐个展开**成 txt，可使用仓库根目录的 `generate_ipv6.py`，但请务必先阅读下文第 5 节「生成包含全部 IPv6 地址的 txt」中的警告。
 
 ## 🚀 使用方法
 
@@ -155,7 +156,86 @@ curl -L -o ip-check.html "https://raw.githubusercontent.com/gy216/All-Cloudflare
 - 「检测我的 IPv4」通过 `https://4.ipw.cn` 获取当前公网 IPv4；「检测我的 IPv6」通过 `https://6.ipw.cn` 获取当前公网 IPv6（需本地网络支持 IPv6，失败可手动输入）。
 - 工具内置 IPv4 15 段与 IPv6 7 段，检测完全在本地完成；页面下方分别列出全部 IPv4 和 IPv6 网段。
 
-### 2. 命令行下载 IP 列表
+### 2. 本地 API 服务（Python，零依赖）
+
+仓库里的 `api.py` 是一个即开即用的 HTTP API，只使用 Python 3 标准库（`http.server`），不用安装 Flask / FastAPI 等任何依赖。启动后即可通过接口判断任意 IP 是否属于 Cloudflare，并顺带返回该地址能在本地推导出的全部信息：
+
+```bash
+python3 api.py                             # 默认监听 http://127.0.0.1:8000
+python3 api.py --host 0.0.0.0 --port 9000   # 允许局域网访问 / 换端口
+```
+
+| 方法与路径 | 说明 |
+| --- | --- |
+| `GET /` | API 索引与接口列表 |
+| `GET /api/v1/health` | 健康检查与数据统计 |
+| `GET /api/v1/ranges` | 返回全部 IPv4 / IPv6 网段、地址总数与起止范围 |
+| `GET /api/v1/check?ip=<IP>` | 判断单个 IP（也支持 `/api/v1/check/<IP>` 路径写法） |
+| `POST /api/v1/check` | JSON：`{"ip": "2606:4700::1"}` |
+| `POST /api/v1/check-batch` | JSON：`{"ips": ["104.16.0.1", "8.8.8.8"]}`，单次最多 1000 个 |
+
+```bash
+# 判断一个 IPv4
+curl -s 'http://127.0.0.1:8000/api/v1/check?ip=104.16.132.229'
+
+# 判断一个 IPv6
+curl -s 'http://127.0.0.1:8000/api/v1/check?ip=2606:4700::1'
+
+# 批量判断
+curl -s -X POST 'http://127.0.0.1:8000/api/v1/check-batch' \
+  -H 'Content-Type: application/json' \
+  -d '{"ips": ["104.16.0.1", "8.8.8.8", "2606:4700::1"]}'
+```
+
+返回的 JSON（节选，实际字段更全）：
+
+```json
+{
+  "ok": true,
+  "query": "2606:4700::1",
+  "normalized": "2606:4700::1",
+  "version": 6,
+  "family": "IPv6",
+  "is_cloudflare": true,
+  "cloudflare": {
+    "family": "IPv6",
+    "matched_cidr": "2606:4700::/32",
+    "network_address": "2606:4700::",
+    "last_address": "2606:4700:ffff:ffff:ffff:ffff:ffff:ffff",
+    "prefix_length": 32,
+    "total_addresses": "79228162514264337593543950336",
+    "position_in_range": "2"
+  },
+  "special_ranges": [],
+  "properties": {
+    "is_private": false, "is_global": true, "is_loopback": false,
+    "is_link_local": false, "is_multicast": false, "is_reserved": false,
+    "is_unspecified": false, "is_site_local": false
+  },
+  "formats": {
+    "compressed": "2606:4700::1",
+    "exploded": "2606:4700:0000:0000:0000:0000:0000:0001",
+    "integer": "50543257672059871404715951523469721601",
+    "hex": "0x26064700000000000000000000000001",
+    "reverse_pointer": "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.7.4.6.0.6.2.ip6.arpa",
+    "cidr": "2606:4700::1/128"
+  },
+  "summary": "2606:4700::1 是 Cloudflare IPv6 地址，命中 2606:4700::/32，位于该网段第 2 个（共 79228162514264337593543950336 个地址）。"
+}
+```
+
+除了「是不是 Cloudflare」，接口还会尽量把 IP 能判断的都判断一遍：
+
+- **归属与位置**：是否属于 Cloudflare（IPv4 / IPv6）、命中哪个 CIDR、网段起止地址、前缀长度、总地址数、段内偏移与位置、所在百分比；
+- **地址格式**：压缩 / 完整展开写法、十进制整数、十六进制、反向解析指针（`in-addr.arpa` / `ip6.arpa`）、`/32` 或 `/128` 形式；
+- **标准属性**：是否私有、全局、环回、链路本地、组播、保留、未指定、站点本地等；
+- **特殊网段识别**：RFC 1918 私有地址、CGNAT、环回、链路本地、文档示例（TEST-NET-1/2/3、`2001:db8::/32`）、基准测试、6to4、Teredo、NAT64、ULA、组播等，可同时命中多项；
+- **IPv6 内嵌 IPv4**：`IPv4-mapped`、`6to4`、`Teredo` 地址会解析出内嵌的 IPv4，并额外判断该 IPv4 是否属于 Cloudflare；
+- **错误处理**：非法 IP、空参数、CIDR 网段、带 `%zone` 的地址、非法 JSON、超长请求体等都会返回明确的错误码与中文提示；所有响应带 CORS 头，前端页面可直接调用。
+
+> 提示：API 默认只监听 `127.0.0.1`（仅本机可访问）；如需给局域网其他设备使用，再显式加 `--host 0.0.0.0`。
+
+### 3. 命令行下载 IP 列表
 
 以下命令中的路径含中文和空格，已做 URL 编码，可直接复制执行：
 
@@ -179,7 +259,7 @@ curl -L -o cf-ipv6.7z     "https://raw.githubusercontent.com/gy216/All-Cloudflar
 
 也可以用 `wget`，或在仓库网页中打开对应文件，点击右上角 **Download raw file**（IPv4 大文件页面无法在线预览属正常现象）。
 
-### 3. 解压
+### 4. 解压
 
 ```bash
 xz -d cf-ips.txt.xz        # 得到 cf-ips.txt
@@ -189,7 +269,7 @@ unzip cf-ips.zip           # 得到「CF IP 段上所有的 ip.txt」
 
 IPv6 压缩包用法相同，解压后得到 `CF IPv6 段列表.txt`。
 
-### 4. ⚠️ 生成包含「全部 IPv6 地址」的 txt（务必谨慎）
+### 5. ⚠️ 生成包含「全部 IPv6 地址」的 txt（务必谨慎）
 
 仓库根目录提供了 `generate_ipv6.py`（仅依赖 Python 3 标准库），可以把 IPv6 网段**逐个地址**展开成纯文本文件，默认输出 `CF IPv6 段上所有的 ip.txt`，每行一个 IPv6 地址（8 段十六进制、小写、省略前导零、未使用 `::` 压缩，可直接被 `ipaddress` 等工具解析）。
 
@@ -229,7 +309,7 @@ python3 generate_ipv6.py --help
 - 默认文件名与 IPv4 列表命名风格对应（`CF IP 段上所有的 ip.txt` → `CF IPv6 段上所有的 ip.txt`）。仓库**不包含**这个完整文件（体积原因，且无法生成完），只能在本地运行脚本得到。
 - 仓库直接提供的 `CF IPv6 段列表.txt` 仍是 7 行 CIDR 列表；日常做网段匹配、防火墙放行、判断 IP 归属时请优先用它，无需生成逐地址文件。
 
-### 5. 常用取用技巧
+### 6. 常用取用技巧
 
 ```bash
 # IPv4：去掉注释行和空行，得到 1,524,706 行的纯 IP 列表
@@ -254,7 +334,7 @@ grep -v '^#' cf-ipv6.txt | grep -v '^$' | while read -r net; do
 done
 ```
 
-### 6. Python 示例：下载、抽样、校验（IPv4 / IPv6）
+### 7. Python 示例：下载、抽样、校验（IPv4 / IPv6）
 
 ```python
 import ipaddress
@@ -297,7 +377,7 @@ for addr in ("104.16.132.229", "2606:4700::1", "2400:cb00:1::1"):
     print(addr, "->", is_cloudflare(addr))
 ```
 
-### 7. 测试某个 IP 的连通性
+### 8. 测试某个 IP 的连通性
 
 选出一个 IP 后，可用 `curl --resolve` 让指定域名走该 IP，验证能否完成 TLS 握手（结果受地区、运营商和该 IP 当前状态影响）：
 
@@ -311,19 +391,12 @@ IP6=$(python3 -c "import ipaddress,random; n=ipaddress.ip_network('2606:4700::/3
 curl -6 -sI --max-time 5 --resolve cloudflare.com:443:[$IP6] https://cloudflare.com | head -n 1
 ```
 
-## 🧾 仓库体检：技术债 & 彩蛋
+## 🎉 小彩蛋
 
-<p align="center">
-  <img src="assets/tech-debt.svg" alt="仓库体检报告：技术债 0.10%，外部依赖 0，构建步骤 0，已知 Bug 0，本地计算率 100%" width="100%">
-</p>
-
-- **技术债余额 `0.10%`**，主要构成：这篇 README 的长度。
-- **已知 Bug `0` 个**（未发现按 0 计，乐观主义版本）。
-- **外部依赖 `0`、构建步骤 `0`**：能离线跑，就不麻烦 CDN。
 - 彩蛋 1：`IP 段查询.html` 只有 17 KB，却自带 IPv4 / IPv6 双栈 CIDR 匹配和 128 位 BigInt 计算，没用任何第三方库。
-- 彩蛋 2：IPv6 地址总量够全球 80 亿人每人分到约 **1.39 × 10²⁰** 个。
-- 彩蛋 3：`generate_ipv6.py --limit 1000000` 只要几秒钟，但“完整生成”要 250 万倍宇宙年龄——建议别试。
-- 唯一的 TODO：等一个 Issue。
+- 彩蛋 2：`api.py` 同样只有一个文件、只用标准库，`python3 api.py` 就能把仓库变成一个本地 IP 查询服务。
+- 彩蛋 3：IPv6 地址总量够全球 80 亿人每人分到约 **1.39 × 10²⁰** 个。
+- 彩蛋 4：`generate_ipv6.py --limit 1000000` 只要几秒钟，但“完整生成”要 250 万倍宇宙年龄——建议别试。
 
 ## 🔬 IPv6 到底有多大？
 
@@ -337,7 +410,7 @@ Cloudflare IPv6 共 **1,109,194,275,199,700,726,309,615,304,704** 个地址；�
 
 - 数据来自 Cloudflare 官方公布的 IPv4 / IPv6 列表（<https://www.cloudflare.com/ips/>），仅供学习与技术参考，**非官方项目**；Cloudflare 可能随时调整网段，长期使用建议与官方来源核对。
 - IPv4 列表按网段枚举了全部主机地址（每段 `.1` ～ `.254`），**未做延迟、丢包或可用性筛选**，也不保证每个地址都能作为业务入口，请自行测试。
-- IPv6 网段内的地址数量极其庞大（全仓库 IPv6 共约 1.11 × 10³⁰ 个），**无法逐地址列举**，因此仓库提供的 IPv6 列表以 CIDR 形式给出；实际使用时请按网段匹配，且 IPv6 网段内也不保证所有地址均可作为业务入口。如需逐地址样本，可运行 `generate_ipv6.py` 并配合 `--limit` / `--cidr` 只生成一部分（完整生成不可行，详见第 4 节警告）。
+- IPv6 网段内的地址数量极其庞大（全仓库 IPv6 共约 1.11 × 10³⁰ 个），**无法逐地址列举**，因此仓库提供的 IPv6 列表以 CIDR 形式给出；实际使用时请按网段匹配，且 IPv6 网段内也不保证所有地址均可作为业务入口。如需逐地址样本，可运行 `generate_ipv6.py` 并配合 `--limit` / `--cidr` 只生成一部分（完整生成不可行，详见第 5 节警告）。
 - 批量扫描或高频请求可能触发 Cloudflare 限流，也可能给本地网络带来负担，请控制速率、合法使用。
 - 仓库内为 2027-01-02 的数据快照；官方列表更新后，可依据上表 CIDR 自行重新生成。
 
