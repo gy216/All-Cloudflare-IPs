@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cloudflare IPv4 段检测</title>
+<title>Cloudflare IP 段检测（IPv4 / IPv6）</title>
 <style>
   :root{
     --cf-orange:#f6821f;
@@ -94,17 +94,17 @@
   .detail .cidr{color:var(--cf-orange)}
 
   /* Range list */
-  .list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
   .list-head .t{font-size:13px;color:var(--txt-dim);font-weight:600}
   .list-head .n{font-size:12px;color:var(--txt-mute);font-family:var(--mono)}
   .cidr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .cidr-item{
     background:var(--panel-2);border:1px solid var(--border);border-radius:8px;
     padding:9px 11px;font-family:var(--mono);font-size:12.5px;color:var(--txt-dim);
-    display:flex;justify-content:space-between;align-items:center;transition:.15s;
+    display:flex;justify-content:space-between;align-items:center;gap:8px;transition:.15s;
   }
   .cidr-item:hover{border-color:var(--cf-orange);color:var(--txt)}
-  .cidr-item .rng{color:var(--txt-mute);font-size:11px}
+  .cidr-item .rng{color:var(--txt-mute);font-size:11px;white-space:nowrap}
   @media(max-width:480px){.cidr-grid{grid-template-columns:1fr}}
 
   .foot{text-align:center;color:var(--txt-mute);font-size:12px;margin-top:24px;line-height:1.7}
@@ -117,21 +117,22 @@
 
   <div class="head">
     <div class="logo"><span class="dot"></span>Cloudflare · IP Check</div>
-    <h1>IPv4 段<span class="hl">检测</span></h1>
-    <div class="sub">输入一个 IPv4 地址，判断它是否属于 Cloudflare 官方网段</div>
+    <h1>IP 段<span class="hl">检测</span></h1>
+    <div class="sub">输入一个 IPv4 或 IPv6 地址，判断它是否属于 Cloudflare 官方网段</div>
   </div>
 
   <div class="card">
     <div class="field">
-      <input type="text" id="ipInput" placeholder="例如 104.16.132.229" autocomplete="off" spellcheck="false">
+      <input type="text" id="ipInput" placeholder="例如 104.16.132.229 或 2606:4700::1" autocomplete="off" spellcheck="false">
       <button class="btn" id="checkBtn">检测</button>
     </div>
     <div class="actions">
-      <button class="mini" id="myIpBtn">检测我的 IP</button>
+      <button class="mini" id="myIp4Btn">检测我的 IPv4</button>
+      <button class="mini" id="myIp6Btn">检测我的 IPv6</button>
       <button class="mini" id="randBtn">随机示例</button>
       <button class="mini" id="clearBtn">清空</button>
     </div>
-    <div class="hint">支持回车快速检测 · 纯前端本地计算，不上传</div>
+    <div class="hint">支持 IPv4 / IPv6 · 回车快速检测 · 纯前端本地计算，不上传</div>
 
     <div class="result" id="result">
       <div class="badge" id="badge"></div>
@@ -142,34 +143,50 @@
   <div class="card">
     <div class="list-head">
       <div class="t">Cloudflare IPv4 网段</div>
-      <div class="n" id="totalN"></div>
+      <div class="n" id="totalN4"></div>
     </div>
-    <div class="cidr-grid" id="cidrList"></div>
+    <div class="cidr-grid" id="cidrList4"></div>
+  </div>
+
+  <div class="card">
+    <div class="list-head">
+      <div class="t">Cloudflare IPv6 网段</div>
+      <div class="n" id="totalN6"></div>
+    </div>
+    <div class="cidr-grid" id="cidrList6"></div>
   </div>
 
   <div class="foot">
-    数据来源：Cloudflare 官方 IP 列表（15 个 IPv4 段）<br>
+    数据来源：Cloudflare 官方 IP 列表（IPv4 15 段 / IPv6 7 段）<br>
     检测结果基于本地 CIDR 匹配，仅供技术参考
   </div>
 
 </div>
 
 <script>
-// Cloudflare 官方 IPv4 网段
-const CF_CIDRS = [
+// Cloudflare 官方 IPv4 网段（15 段）
+const CF_CIDRS_V4 = [
   "173.245.48.0/20","103.21.244.0/22","103.22.200.0/22","103.31.4.0/22",
   "141.101.64.0/18","108.162.192.0/18","190.93.240.0/20","188.114.96.0/20",
   "197.234.240.0/22","198.41.128.0/17","162.158.0.0/15","104.16.0.0/13",
   "104.24.0.0/14","172.64.0.0/13","131.0.72.0/22"
 ];
 
-// IPv4 转 32 位整数
+// Cloudflare 官方 IPv6 网段（7 段）
+const CF_CIDRS_V6 = [
+  "2400:cb00::/32","2606:4700::/32","2803:f800::/32",
+  "2405:b500::/32","2405:8100::/32","2a06:98c0::/29","2c0f:f248::/32"
+];
+
+const MASK128 = (1n << 128n) - 1n;
+
+// ---------- IPv4 ----------
 function ipToInt(ip){
   const p = ip.trim().split('.');
   if(p.length!==4) return null;
   let n=0;
   for(const o of p){
-    if(!/^\d+$/.test(o)) return null;
+    if(!/^\d{1,3}$/.test(o)) return null;
     const v=+o;
     if(v<0||v>255) return null;
     n=(n<<8)+v;
@@ -179,49 +196,121 @@ function ipToInt(ip){
 function intToIp(n){
   return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
 }
-// 校验 IPv4（含点分四段、每段 0-255）
-function isValidIpv4(s){
-  return ipToInt(s)!==null;
-}
-// CIDR 转 {base, mask, first, last}
-function parseCidr(cidr){
+function parseCidr4(cidr){
   const [ip,len] = cidr.split('/');
   const base=ipToInt(ip);
   const prefix=+len;
-  const mask = prefix===0?0:(0xFFFFFFFF<<(32-prefix))>>>0;
+  if(base===null||!Number.isInteger(prefix)||prefix<0||prefix>32) return null;
+  const mask = prefix===0 ? 0 : (0xFFFFFFFF << (32-prefix))>>>0;
   const first=(base & mask)>>>0;
   const last=(first | (~mask>>>0))>>>0;
   return {cidr,base,prefix,mask,first,last};
 }
-const NETS = CF_CIDRS.map(parseCidr);
 
-// 判断 IP 属于哪个 CF 网段，返回网段信息或 null
-function matchCf(ipInt){
-  for(const n of NETS){
+// ---------- IPv6 ----------
+// 解析 IPv6 为 128 位 BigInt（支持 :: 压缩与内嵌 IPv4 写法）
+function parseIPv6(ip){
+  let s = ip.trim().toLowerCase();
+  if(!s.includes(':') || /[^0-9a-f:.]/.test(s)) return null;
+  const lastColon = s.lastIndexOf(':');
+  const tail = s.slice(lastColon+1);
+  if(tail.includes('.')){
+    const v4 = ipToInt(tail);
+    if(v4===null) return null;
+    s = s.slice(0, lastColon+1) + ((v4>>>16)&0xffff).toString(16) + ':' + (v4&0xffff).toString(16);
+  }
+  let groups;
+  const dc = s.indexOf('::');
+  if(dc !== -1){
+    if(s.indexOf('::', dc+2) !== -1) return null;
+    const left = s.slice(0, dc);
+    const right = s.slice(dc+2);
+    const lg = left==='' ? [] : left.split(':');
+    const rg = right==='' ? [] : right.split(':');
+    const fill = 8 - lg.length - rg.length;
+    if(fill < 1) return null;
+    groups = lg.concat(Array(fill).fill('0'), rg);
+  }else{
+    groups = s.split(':');
+    if(groups.length !== 8) return null;
+  }
+  if(groups.some(g=>!/^[0-9a-f]{1,4}$/.test(g))) return null;
+  let n = 0n;
+  for(const g of groups) n = (n << 16n) | BigInt(parseInt(g,16));
+  return n;
+}
+function bigIntToIpv6(n){
+  const parts=[];
+  for(let i=7;i>=0;i--) parts.push(((n >> BigInt(i*16)) & 0xffffn).toString(16));
+  let bestStart=-1, bestLen=0;
+  for(let i=0;i<8;){
+    if(parts[i]==='0'){
+      let j=i;
+      while(j<8 && parts[j]==='0') j++;
+      if(j-i > bestLen){ bestLen=j-i; bestStart=i; }
+      i=j;
+    }else i++;
+  }
+  if(bestLen < 2) return parts.join(':');
+  const left = parts.slice(0,bestStart).join(':');
+  const right = parts.slice(bestStart+bestLen).join(':');
+  return left + '::' + right;
+}
+function parseCidr6(cidr){
+  const i = cidr.lastIndexOf('/');
+  if(i===-1) return null;
+  const base = parseIPv6(cidr.slice(0,i));
+  const prefix = Number(cidr.slice(i+1));
+  if(base===null||!Number.isInteger(prefix)||prefix<0||prefix>128) return null;
+  const mask = prefix===0 ? 0n : (MASK128 << BigInt(128-prefix)) & MASK128;
+  const first = base & mask;
+  const last = first | (MASK128 ^ mask);
+  return {cidr,base,prefix,mask,first,last};
+}
+
+// ---------- CIDR 匹配与渲染 ----------
+const NETS4 = CF_CIDRS_V4.map(parseCidr4);
+const NETS6 = CF_CIDRS_V6.map(parseCidr6);
+
+function matchNet(nets, ipInt){
+  for(const n of nets){
     if(ipInt>=n.first && ipInt<=n.last) return n;
   }
   return null;
 }
 
-// 渲染网段列表
 function renderList(){
-  const box=document.getElementById('cidrList');
-  box.innerHTML='';
-  let total=0;
-  NETS.forEach(n=>{
-    total+=n.last-n.first+1;
+  const box4=document.getElementById('cidrList4');
+  let total4=0;
+  box4.innerHTML='';
+  NETS4.forEach(n=>{
+    total4 += n.last - n.first + 1;
     const d=document.createElement('div');
     d.className='cidr-item';
     d.innerHTML=`<span>${n.cidr}</span><span class="rng">${intToIp(n.first)}–${intToIp(n.last)}</span>`;
     d.title=`${intToIp(n.first)} ~ ${intToIp(n.last)}`;
-    box.appendChild(d);
+    box4.appendChild(d);
   });
-  document.getElementById('totalN').textContent=`共 ${NETS.length} 段 · ${total.toLocaleString()} IP`;
-}
-renderList();
+  document.getElementById('totalN4').textContent=`共 ${NETS4.length} 段 · ${total4.toLocaleString()} 个地址`;
 
-// 检测逻辑
-function check(ip){
+  const box6=document.getElementById('cidrList6');
+  let total6=0n;
+  box6.innerHTML='';
+  NETS6.forEach(n=>{
+    const cnt = n.last - n.first + 1n;
+    total6 += cnt;
+    const d=document.createElement('div');
+    d.className='cidr-item';
+    d.innerHTML=`<span>${n.cidr}</span><span class="rng">2^${128-n.prefix} 个地址</span>`;
+    d.title=`${bigIntToIpv6(n.first)} ~ ${bigIntToIpv6(n.last)}`;
+    box6.appendChild(d);
+  });
+  document.getElementById('totalN6').textContent=`共 ${NETS6.length} 段 · 约 1.11×10^30 个地址`;
+}
+
+// ---------- 检测逻辑 ----------
+function check(raw){
+  const ip = raw.trim();
   const result=document.getElementById('result');
   const badge=document.getElementById('badge');
   const detail=document.getElementById('detail');
@@ -229,32 +318,60 @@ function check(ip){
 
   if(ip===''){
     badge.className='badge bad';
-    badge.innerHTML=icon('info')+'请输入一个 IPv4 地址';
+    badge.innerHTML=icon('info')+'请输入一个 IPv4 或 IPv6 地址';
     detail.innerHTML='';
     return;
   }
-  if(!isValidIpv4(ip)){
-    badge.className='badge bad';
-    badge.innerHTML=icon('warn')+'不是合法的 IPv4 地址';
-    detail.innerHTML=`输入内容：<b>${escapeHtml(ip)}</b><br>IPv4 应为点分四段，如 <b>104.16.0.1</b>（每段 0–255）`;
+
+  const isV6 = ip.includes(':');
+  if(isV6){
+    const n = parseIPv6(ip);
+    if(n===null){
+      badge.className='badge bad';
+      badge.innerHTML=icon('warn')+'不是合法的 IPv6 地址';
+      detail.innerHTML=`输入内容：<b>${escapeHtml(ip)}</b><br>IPv6 应为冒号分隔的十六进制，如 <b>2606:4700::1</b>`;
+      return;
+    }
+    const hit = matchNet(NETS6, n);
+    if(hit){
+      badge.className='badge yes';
+      badge.innerHTML=icon('yes')+'是 Cloudflare IPv6';
+      detail.innerHTML=`
+        IP 地址：<b>${bigIntToIpv6(n)}</b><br>
+        命中网段：<span class="cidr">${hit.cidr}</span><br>
+        网段范围：${bigIntToIpv6(hit.first)} ~ ${bigIntToIpv6(hit.last)}<br>
+        段内位置：第 <b>${(n-hit.first+1n).toLocaleString()}</b> 个（共 ${(hit.last-hit.first+1n).toLocaleString()}）`;
+    }else{
+      badge.className='badge no';
+      badge.innerHTML=icon('no')+'不是 Cloudflare IPv6';
+      detail.innerHTML=`IP 地址：<b>${bigIntToIpv6(n)}</b><br>不在 Cloudflare 的 ${NETS6.length} 个 IPv6 网段内`;
+    }
     return;
   }
-  const ipInt=ipToInt(ip);
-  const hit=matchCf(ipInt);
-  if(hit){
+
+  const ipInt = ipToInt(ip);
+  if(ipInt===null){
+    badge.className='badge bad';
+    badge.innerHTML=icon('warn')+'不是合法的 IPv4 或 IPv6 地址';
+    detail.innerHTML=`输入内容：<b>${escapeHtml(ip)}</b><br>IPv4 应为点分四段，如 <b>104.16.0.1</b>（每段 0–255）<br>IPv6 如 <b>2606:4700::1</b>`;
+    return;
+  }
+  const hit4 = matchNet(NETS4, ipInt);
+  if(hit4){
     badge.className='badge yes';
-    badge.innerHTML=icon('yes')+'是 Cloudflare IP';
+    badge.innerHTML=icon('yes')+'是 Cloudflare IPv4';
     detail.innerHTML=`
       IP 地址：<b>${ip}</b><br>
-      命中网段：<span class="cidr">${hit.cidr}</span><br>
-      网段范围：${intToIp(hit.first)} ~ ${intToIp(hit.last)}<br>
-      段内位置：第 <b>${(ipInt-hit.first+1).toLocaleString()}</b> 个（共 ${(hit.last-hit.first+1).toLocaleString()}）`;
+      命中网段：<span class="cidr">${hit4.cidr}</span><br>
+      网段范围：${intToIp(hit4.first)} ~ ${intToIp(hit4.last)}<br>
+      段内位置：第 <b>${(ipInt-hit4.first+1).toLocaleString()}</b> 个（共 ${(hit4.last-hit4.first+1).toLocaleString()}）`;
   }else{
     badge.className='badge no';
-    badge.innerHTML=icon('no')+'不是 Cloudflare IP';
-    detail.innerHTML=`IP 地址：<b>${ip}</b><br>不在 Cloudflare 的 ${NETS.length} 个 IPv4 网段内`;
+    badge.innerHTML=icon('no')+'不是 Cloudflare IPv4';
+    detail.innerHTML=`IP 地址：<b>${ip}</b><br>不在 Cloudflare 的 ${NETS4.length} 个 IPv4 网段内`;
   }
 }
+
 function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function icon(t){
   if(t==='yes')return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>';
@@ -263,28 +380,58 @@ function icon(t){
   return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>';
 }
 
-// 事件
+function randRange6(n){
+  const hostBits = BigInt(128 - n.prefix);
+  let r = 0n;
+  for(let i=0;i<128;i+=16) r = (r << 16n) | BigInt(Math.floor(Math.random()*65536));
+  if(hostBits < 128n) r = r & ((1n << hostBits) - 1n);
+  return n.first | r;
+}
+
+// ---------- 事件 ----------
 const input=document.getElementById('ipInput');
-document.getElementById('checkBtn').onclick=()=>check(input.value.trim());
-input.addEventListener('keydown',e=>{if(e.key==='Enter')check(input.value.trim());});
+document.getElementById('checkBtn').onclick=()=>check(input.value);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')check(input.value);});
 input.addEventListener('input',()=>{if(input.value.trim()==='')document.getElementById('result').classList.remove('show');});
 document.getElementById('clearBtn').onclick=()=>{input.value='';document.getElementById('result').classList.remove('show');input.focus();};
+
 document.getElementById('randBtn').onclick=()=>{
-  const n=NETS[Math.floor(Math.random()*NETS.length)];
-  const ipInt=(n.first+Math.floor(Math.random()*(n.last-n.first+1)))>>>0;
-  input.value=intToIp(ipInt);check(input.value);
+  if(Math.random()<0.5){
+    const n=NETS4[Math.floor(Math.random()*NETS4.length)];
+    const ipInt=(n.first+Math.floor(Math.random()*(n.last-n.first+1)))>>>0;
+    input.value=intToIp(ipInt);
+  }else{
+    const n=NETS6[Math.floor(Math.random()*NETS6.length)];
+    input.value=bigIntToIpv6(randRange6(n));
+  }
+  check(input.value);
 };
-document.getElementById('myIpBtn').onclick=async()=>{
-  const btn=document.getElementById('myIpBtn');
+
+document.getElementById('myIp4Btn').onclick=async()=>{
+  const btn=document.getElementById('myIp4Btn');
   btn.textContent='获取中…';
   try{
     const r=await fetch('https://4.ipw.cn',{cache:'no-store'});
     const ip=(await r.text()).trim();
-    if(isValidIpv4(ip)){input.value=ip;check(ip);}
+    if(ipToInt(ip)!==null){input.value=ip;check(ip);}
     else{alert('未能获取有效 IPv4');}
-  }catch(e){alert('获取 IP 失败，可手动输入');}
-  btn.textContent='检测我的 IP';
+  }catch(e){alert('获取 IPv4 失败，可手动输入');}
+  btn.textContent='检测我的 IPv4';
 };
+
+document.getElementById('myIp6Btn').onclick=async()=>{
+  const btn=document.getElementById('myIp6Btn');
+  btn.textContent='获取中…';
+  try{
+    const r=await fetch('https://6.ipw.cn',{cache:'no-store'});
+    const ip=(await r.text()).trim();
+    if(parseIPv6(ip)!==null){input.value=ip;check(ip);}
+    else{alert('未能获取有效 IPv6');}
+  }catch(e){alert('获取 IPv6 失败，当前网络可能未启用 IPv6，可手动输入');}
+  btn.textContent='检测我的 IPv6';
+};
+
+renderList();
 </script>
 </body>
 </html>
