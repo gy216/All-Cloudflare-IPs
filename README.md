@@ -15,6 +15,16 @@
 
 > 数据快照时间：2027-01-02　|　包含 IPv4 与 IPv6　|　仅供学习与技术参考，非 Cloudflare 官方项目
 
+## 🚀 快速开始
+
+1. **只想要 IPv4 地址列表** → 直接打开 TXT 直链：[CF IPv4 段列表.txt](https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv4/CF%20IPv4%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt)（约 21 MB；嫌大可以下同目录下的 xz / zip / 7z 压缩版）。
+2. **想做一个本地 API** → 看 [本地 API 教程](#api-tutorial)：`python3 api.py` 一条命令启动，可查询 IP 是否属于 Cloudflare 及其全部可推导属性。
+3. **想获取所有 IPv6 地址** → 那不可能，见 [为什么不能获取所有 IPv6？](#ipv6-why)（约 1.11 × 10³⁰ 个地址，完整写成 txt 约 4.4 × 10³¹ 字节）。
+4. **只想判断一个 IP 是不是 Cloudflare** → 下载 `IP 段查询.html` 用浏览器双击打开，离线输入 IPv4 / IPv6 即可查询，详见 [网页检测工具](#web-check)。
+5. **只想要 IPv6 网段列表** → 直接打开 [CF IPv6 段列表.txt](https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv6/CF%20IPv6%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt)（7 行 CIDR，967 B）。
+6. **想知道某个 IP 在哪个机房** → 光看 IP 判断不了，原因与查询方法见 [IP 是哪个机房的？](#colo-check)。
+7. **想自己生成一批 IPv6 地址样本** → 运行 `python3 generate_ipv6.py --limit 1000000`（务必带 `--limit`，完整生成不可行，见 [警告](#ipv6-why)）。
+
 ## ✨ 这是什么
 
 本仓库收录了 **Cloudflare 官方 IPv4 / IPv6 网段**数据：IPv4 共 **15 个 CIDR 网段、1,524,706 个可用 IP**，IPv6 共 **7 个 CIDR 网段（约 1.11 × 10³⁰ 个地址）**。除了 txt 与 xz / zip / 7z 压缩包，还附赠一个单文件网页检测工具和一段专门和 IPv6 体积开玩笑的说明。
@@ -103,6 +113,8 @@
 | `2a06:98c0::/29` | 2⁹⁹ | 2a06:98c0:: ～ 2a06:98c7:ffff:ffff:ffff:ffff:ffff:ffff |
 | `2c0f:f248::/32` | 2⁹⁶ | 2c0f:f248:: ～ 2c0f:f248:ffff:ffff:ffff:ffff:ffff:ffff |
 
+<a name="colo-check"></a>
+
 ## 🏢 IP 是哪个机房的？——光看 IP 判断不了
 
 > **结论先说：无法根据一个 IP 判断它属于哪个机房 / 数据中心。** 本仓库的网段列表只能告诉你「这个 IP 属于 Cloudflare」，不能告诉你它在哪个城市、哪栋楼。同一个 Cloudflare IP，从不同网络、不同时间去访问，落到的机房可能完全不同。
@@ -121,7 +133,7 @@
 
 能查的是「**你这次请求**被哪个机房处理」，而不是这个 IP 的固定归属：
 
-1. 访问任意由 Cloudflare 代理的域名下的 `/cdn-cgi/trace`（注意正确路径是 `/cdn-cgi/trace`，网上常见写成 `/cgi-bin` 是误传）：
+1. 访问任意由 Cloudflare 代理的域名下的 `/cdn-cgi/trace`：
    ```bash
    curl -s https://www.cloudflare.com/cdn-cgi/trace | grep colo
    # 输出示例：colo=LAX
@@ -186,6 +198,8 @@ IPv6 单个 `/32` 网段就包含 2⁹⁶ ≈ 7.9 × 10²⁸ 个地址，**全�
 
 ## 🚀 使用方法
 
+<a name="web-check"></a>
+
 ### 1. 网页检测工具（最简单）
 
 下载 `IP 段查询.html` 后用浏览器打开（双击即可，无需服务器）：
@@ -198,6 +212,8 @@ curl -L -o ip-check.html "https://raw.githubusercontent.com/gy216/All-Cloudflare
 - 输入任意 IPv4 或 IPv6（如 `104.16.132.229`、`2606:4700::1`），或点击「随机示例」：显示是否属于 Cloudflare、地址类型、命中网段、网段范围与段内位置。
 - 「检测我的 IPv4」通过 `https://4.ipw.cn` 获取当前公网 IPv4；「检测我的 IPv6」通过 `https://6.ipw.cn` 获取当前公网 IPv6（需本地网络支持 IPv6，失败可手动输入）。
 - 工具内置 IPv4 15 段与 IPv6 7 段，检测完全在本地完成；页面下方分别列出全部 IPv4 和 IPv6 网段。
+
+<a name="api-tutorial"></a>
 
 ### 2. 本地 API 服务（Python，零依赖）
 
@@ -441,7 +457,9 @@ curl -6 -sI --max-time 5 --resolve cloudflare.com:443:[$IP6] https://cloudflare.
 - 彩蛋 3：IPv6 地址总量够全球 80 亿人每人分到约 **1.39 × 10²⁰** 个。
 - 彩蛋 4：`generate_ipv6.py --limit 1000000` 只要几秒钟，但“完整生成”要 250 万倍宇宙年龄——建议别试。
 
-## 🔬 IPv6 到底有多大？
+<a name="ipv6-why"></a>
+
+## 🔬 为什么不能获取所有 IPv6？——IPv6 到底有多大？
 
 <p align="center">
   <img src="assets/ipv6-scale.svg" alt="IPv6 规模对比：IPv4 约 43 亿个地址；Cloudflare IPv6 约 1.11×10^30 个；写成 txt 约 4.4×10^31 字节" width="100%">
