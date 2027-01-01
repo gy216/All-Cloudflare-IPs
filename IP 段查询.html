@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloudflare IPv4 段检测</title>
+<style>
+  :root{
+    --cf-orange:#f6821f;
+    --cf-orange-d:#e06f10;
+    --bg:#0d1117;
+    --panel:#161b22;
+    --panel-2:#1c2230;
+    --border:#2b3444;
+    --txt:#e6edf3;
+    --txt-dim:#8b949e;
+    --txt-mute:#6b7280;
+    --green:#3fb950;
+    --red:#f85149;
+    --blue:#58a6ff;
+    --radius:14px;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,rgba(246,130,31,.10),transparent 60%),var(--bg);
+    color:var(--txt);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 16px 48px;
+  }
+  .wrap{width:100%;max-width:640px}
+
+  /* Header */
+  .head{text-align:center;margin-bottom:26px}
+  .logo{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:13px;color:var(--txt-dim);
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;
+  }
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--cf-orange);box-shadow:0 0 12px var(--cf-orange)}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+  h1 .hl{color:var(--cf-orange)}
+  .sub{color:var(--txt-dim);font-size:14px;line-height:1.6}
+
+  /* Card */
+  .card{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:var(--radius);padding:20px;margin-bottom:16px;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+  }
+
+  /* Search box */
+  .field{display:flex;gap:10px}
+  input[type=text]{
+    flex:1;background:var(--panel-2);border:1px solid var(--border);
+    color:var(--txt);border-radius:10px;padding:13px 14px;
+    font-size:15px;font-family:var(--mono);outline:none;transition:.15s;
+  }
+  input[type=text]:focus{border-color:var(--cf-orange);box-shadow:0 0 0 3px rgba(246,130,31,.15)}
+  input[type=text]::placeholder{color:var(--txt-mute)}
+  .btn{
+    background:var(--cf-orange);color:#fff;border:none;border-radius:10px;
+    padding:0 18px;font-size:14px;font-weight:600;cursor:pointer;
+    transition:.15s;white-space:nowrap;
+  }
+  .btn:hover{background:var(--cf-orange-d)}
+  .btn:active{transform:translateY(1px)}
+  .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .mini{
+    background:var(--panel-2);border:1px solid var(--border);color:var(--txt-dim);
+    border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer;transition:.15s;
+  }
+  .mini:hover{border-color:var(--cf-orange);color:var(--txt)}
+  .hint{color:var(--txt-mute);font-size:12px;margin-top:10px;font-family:var(--mono)}
+
+  /* Result */
+  .result{display:none;margin-top:18px}
+  .result.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .badge{
+    display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;
+    font-weight:600;font-size:15px;
+  }
+  .badge .ic{width:22px;height:22px;flex-shrink:0}
+  .badge.yes{background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.35);color:var(--green)}
+  .badge.no{background:rgba(248,81,73,.10);border:1px solid rgba(248,81,73,.32);color:var(--red)}
+  .badge.bad{background:rgba(139,148,158,.10);border:1px solid var(--border);color:var(--txt-dim)}
+  .detail{margin-top:12px;font-size:13px;color:var(--txt-dim);line-height:1.9;font-family:var(--mono);word-break:break-all}
+  .detail b{color:var(--txt);font-weight:600}
+  .detail .cidr{color:var(--cf-orange)}
+
+  /* Range list */
+  .list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .list-head .t{font-size:13px;color:var(--txt-dim);font-weight:600}
+  .list-head .n{font-size:12px;color:var(--txt-mute);font-family:var(--mono)}
+  .cidr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cidr-item{
+    background:var(--panel-2);border:1px solid var(--border);border-radius:8px;
+    padding:9px 11px;font-family:var(--mono);font-size:12.5px;color:var(--txt-dim);
+    display:flex;justify-content:space-between;align-items:center;transition:.15s;
+  }
+  .cidr-item:hover{border-color:var(--cf-orange);color:var(--txt)}
+  .cidr-item .rng{color:var(--txt-mute);font-size:11px}
+  @media(max-width:480px){.cidr-grid{grid-template-columns:1fr}}
+
+  .foot{text-align:center;color:var(--txt-mute);font-size:12px;margin-top:24px;line-height:1.7}
+  .foot a{color:var(--txt-dim);text-decoration:none}
+  .foot a:hover{color:var(--cf-orange)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="logo"><span class="dot"></span>Cloudflare · IP Check</div>
+    <h1>IPv4 段<span class="hl">检测</span></h1>
+    <div class="sub">输入一个 IPv4 地址，判断它是否属于 Cloudflare 官方网段</div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <input type="text" id="ipInput" placeholder="例如 104.16.132.229" autocomplete="off" spellcheck="false">
+      <button class="btn" id="checkBtn">检测</button>
+    </div>
+    <div class="actions">
+      <button class="mini" id="myIpBtn">检测我的 IP</button>
+      <button class="mini" id="randBtn">随机示例</button>
+      <button class="mini" id="clearBtn">清空</button>
+    </div>
+    <div class="hint">支持回车快速检测 · 纯前端本地计算，不上传</div>
+
+    <div class="result" id="result">
+      <div class="badge" id="badge"></div>
+      <div class="detail" id="detail"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="list-head">
+      <div class="t">Cloudflare IPv4 网段</div>
+      <div class="n" id="totalN"></div>
+    </div>
+    <div class="cidr-grid" id="cidrList"></div>
+  </div>
+
+  <div class="foot">
+    数据来源：Cloudflare 官方 IP 列表（15 个 IPv4 段）<br>
+    检测结果基于本地 CIDR 匹配，仅供技术参考
+  </div>
+
+</div>
+
+<script>
+// Cloudflare 官方 IPv4 网段
+const CF_CIDRS = [
+  "173.245.48.0/20","103.21.244.0/22","103.22.200.0/22","103.31.4.0/22",
+  "141.101.64.0/18","108.162.192.0/18","190.93.240.0/20","188.114.96.0/20",
+  "197.234.240.0/22","198.41.128.0/17","162.158.0.0/15","104.16.0.0/13",
+  "104.24.0.0/14","172.64.0.0/13","131.0.72.0/22"
+];
+
+// IPv4 转 32 位整数
+function ipToInt(ip){
+  const p = ip.trim().split('.');
+  if(p.length!==4) return null;
+  let n=0;
+  for(const o of p){
+    if(!/^\d+$/.test(o)) return null;
+    const v=+o;
+    if(v<0||v>255) return null;
+    n=(n<<8)+v;
+  }
+  return n>>>0;
+}
+function intToIp(n){
+  return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+}
+// 校验 IPv4（含点分四段、每段 0-255）
+function isValidIpv4(s){
+  return ipToInt(s)!==null;
+}
+// CIDR 转 {base, mask, first, last}
+function parseCidr(cidr){
+  const [ip,len] = cidr.split('/');
+  const base=ipToInt(ip);
+  const prefix=+len;
+  const mask = prefix===0?0:(0xFFFFFFFF<<(32-prefix))>>>0;
+  const first=(base & mask)>>>0;
+  const last=(first | (~mask>>>0))>>>0;
+  return {cidr,base,prefix,mask,first,last};
+}
+const NETS = CF_CIDRS.map(parseCidr);
+
+// 判断 IP 属于哪个 CF 网段，返回网段信息或 null
+function matchCf(ipInt){
+  for(const n of NETS){
+    if(ipInt>=n.first && ipInt<=n.last) return n;
+  }
+  return null;
+}
+
+// 渲染网段列表
+function renderList(){
+  const box=document.getElementById('cidrList');
+  box.innerHTML='';
+  let total=0;
+  NETS.forEach(n=>{
+    total+=n.last-n.first+1;
+    const d=document.createElement('div');
+    d.className='cidr-item';
+    d.innerHTML=`<span>${n.cidr}</span><span class="rng">${intToIp(n.first)}–${intToIp(n.last)}</span>`;
+    d.title=`${intToIp(n.first)} ~ ${intToIp(n.last)}`;
+    box.appendChild(d);
+  });
+  document.getElementById('totalN').textContent=`共 ${NETS.length} 段 · ${total.toLocaleString()} IP`;
+}
+renderList();
+
+// 检测逻辑
+function check(ip){
+  const result=document.getElementById('result');
+  const badge=document.getElementById('badge');
+  const detail=document.getElementById('detail');
+  result.classList.add('show');
+
+  if(ip===''){
+    badge.className='badge bad';
+    badge.innerHTML=icon('info')+'请输入一个 IPv4 地址';
+    detail.innerHTML='';
+    return;
+  }
+  if(!isValidIpv4(ip)){
+    badge.className='badge bad';
+    badge.innerHTML=icon('warn')+'不是合法的 IPv4 地址';
+    detail.innerHTML=`输入内容：<b>${escapeHtml(ip)}</b><br>IPv4 应为点分四段，如 <b>104.16.0.1</b>（每段 0–255）`;
+    return;
+  }
+  const ipInt=ipToInt(ip);
+  const hit=matchCf(ipInt);
+  if(hit){
+    badge.className='badge yes';
+    badge.innerHTML=icon('yes')+'是 Cloudflare IP';
+    detail.innerHTML=`
+      IP 地址：<b>${ip}</b><br>
+      命中网段：<span class="cidr">${hit.cidr}</span><br>
+      网段范围：${intToIp(hit.first)} ~ ${intToIp(hit.last)}<br>
+      段内位置：第 <b>${(ipInt-hit.first+1).toLocaleString()}</b> 个（共 ${(hit.last-hit.first+1).toLocaleString()}）`;
+  }else{
+    badge.className='badge no';
+    badge.innerHTML=icon('no')+'不是 Cloudflare IP';
+    detail.innerHTML=`IP 地址：<b>${ip}</b><br>不在 Cloudflare 的 ${NETS.length} 个 IPv4 网段内`;
+  }
+}
+function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function icon(t){
+  if(t==='yes')return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>';
+  if(t==='no')return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+  if(t==='warn')return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>';
+  return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>';
+}
+
+// 事件
+const input=document.getElementById('ipInput');
+document.getElementById('checkBtn').onclick=()=>check(input.value.trim());
+input.addEventListener('keydown',e=>{if(e.key==='Enter')check(input.value.trim());});
+input.addEventListener('input',()=>{if(input.value.trim()==='')document.getElementById('result').classList.remove('show');});
+document.getElementById('clearBtn').onclick=()=>{input.value='';document.getElementById('result').classList.remove('show');input.focus();};
+document.getElementById('randBtn').onclick=()=>{
+  const n=NETS[Math.floor(Math.random()*NETS.length)];
+  const ipInt=(n.first+Math.floor(Math.random()*(n.last-n.first+1)))>>>0;
+  input.value=intToIp(ipInt);check(input.value);
+};
+document.getElementById('myIpBtn').onclick=async()=>{
+  const btn=document.getElementById('myIpBtn');
+  btn.textContent='获取中…';
+  try{
+    const r=await fetch('https://4.ipw.cn',{cache:'no-store'});
+    const ip=(await r.text()).trim();
+    if(isValidIpv4(ip)){input.value=ip;check(ip);}
+    else{alert('未能获取有效 IPv4');}
+  }catch(e){alert('获取 IP 失败，可手动输入');}
+  btn.textContent='检测我的 IP';
+};
+</script>
+</body>
+</html>
