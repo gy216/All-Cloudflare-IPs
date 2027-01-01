@@ -5,7 +5,9 @@
 <p align="center">
   <img src="assets/badge-ipv4.svg" alt="IPv4：15 段 · 1,524,706 个 IP">
   <img src="assets/badge-ipv6.svg" alt="IPv6：7 段 · 1.11×10³⁰ 个地址">
-  <img src="assets/badge-license.svg" alt="License：MITNC-1.1">
+  <img src="assets/badge-license.svg" alt="代码许可：MITNC-1.1">
+  <img src="assets/badge-data.svg" alt="数据许可：CC0-1.0">
+  <img src="assets/badge-docs.svg" alt="文档许可：CC BY 4.0">
   <img src="assets/badge-deps.svg" alt="外部依赖：0">
 </p>
 
@@ -51,7 +53,9 @@
 | `assets/` | 约 400 KB | README 使用的横幅、徽章、技术栈插图、检测页预览图，以及英文 / 日文翻译 README |
 | `assets/README.en.md` | 约 30 KB | English README（AI 翻译，可能滞后于中文版） |
 | `assets/README.ja.md` | 约 36 KB | 日本語 README（AI 翻訳、中国語版より遅れる場合あり） |
-| `LICENSE` | 9 KB | MITNC-1.1（MIT + No Capture）许可证全文（含许可范围说明：仅保护作者原创文件，不含 IP 数据） |
+| `LICENSE` | 9 KB | MITNC-1.1（MIT + No Capture License）许可证全文，适用于代码（含许可范围说明） |
+| `LICENSE-DATA` | 8 KB | CC0 1.0 公有领域贡献全文，适用于 `IP 段列表/` 下的数据文件 |
+| `LICENSE-DOCS` | 19 KB | CC BY 4.0 全文，适用于 README 与 `assets/` 下的文档和插图 |
 
 同一 IP 版本的四个文件内容完全一致，按需选择一种下载即可；**不要重复解压到同一目录**，会互相覆盖同名文件。
 
@@ -481,10 +485,20 @@ Cloudflare IPv6 共 **1,109,194,275,199,700,726,309,615,304,704** 个地址；�
 - 批量扫描或高频请求可能触发 Cloudflare 限流，也可能给本地网络带来负担，请控制速率、合法使用。
 - 仓库内为 2027-01-02 的数据快照；官方列表更新后，可依据上表 CIDR 自行重新生成。
 
-## 📜 授权协议：MITNC-1.1
+## 📜 授权协议
+
+本项目按内容类型采用不同的许可证：
+
+| 内容 | 范围 | 许可证 |
+| --- | --- | --- |
+| 代码 | 作者编写的程序源码：`api.py`、`generate_ipv6.py`、`IP 段查询.html` | **MITNC-1.1**（MIT + No Capture License）· [LICENSE](LICENSE) |
+| 数据 | `IP 段列表/` 下所有 IP 段 TXT 文件及 `.txt.xz` / `.zip` / `.7z` 压缩包 | **CC0 1.0**（公有领域贡献）· [LICENSE-DATA](LICENSE-DATA) |
+| 文档与插图 | `README.md`、`assets/` 下的原创插图、徽章、预览图与翻译文档 | **CC BY 4.0**（署名 4.0 国际）· [LICENSE-DOCS](LICENSE-DOCS) |
+
+### 代码：MITNC-1.1
 
 <p>
-  <img src="assets/badge-license.svg" alt="License：MITNC-1.1">
+  <img src="assets/badge-license.svg" alt="代码许可：MITNC-1.1">
 </p>
 
 本项目基于 **MITNC-1.1（MIT + No Capture License，SPDX：`LicenseRef-MITNC-1.1`）** 授权，完整条款见 [LICENSE](LICENSE)：
@@ -496,7 +510,21 @@ Cloudflare IPv6 共 **1,109,194,275,199,700,726,309,615,304,704** 个地址；�
 - 排除范围仅针对上述主体的相关行为，以及为其托管、微调、评测、运行或商业分发触发该等限制的模型 / 服务、或向其提供训练 / 评测数据的云服务商、应用市场与托管中介（不影响其无关产品、开源团队或非排除客户负载）；并设有安全港（公开无限制权重、窄范围安全措施、法律 / 制裁 / 出口管制、最多 90 天的非商业预发布 / 红队窗口、严格内部模型、发表前 180 天内的学术同行评审检查点、单客户垂直模型等）；停止触发行为并公开可验证地连续改正 30 天后，前瞻性授权自动恢复；
 - 再分发、再许可或衍生作品（Covered Artifacts，含数据集、合成语料、基准测试、微调权重等）须保留版权声明、完整许可证（含第 1、2 条）、SPDX 标识与归属 / 权利管理信息，并继续受第 2 条约束；违反第 1 或第 2 条将终止违约方的许可。
 
-**许可范围**：本许可证仅保护本项目作者自行编写的文件——Python 脚本（`api.py`、`generate_ipv6.py`）、`IP 段查询.html`、`README.md` 以及 `assets/` 下的原创插图、徽章与翻译文档等；`IP 段列表/` 下所有 IP 段 TXT 文件及其压缩文件（`.txt` / `.txt.xz` / `.zip` / `.7z`）**不受本许可证保护**，不在本许可证授权范围内。
+### 数据：CC0 1.0
+
+<p>
+  <img src="assets/badge-data.svg" alt="数据许可：CC0-1.0">
+</p>
+
+`IP 段列表/` 目录下的所有 IP 段 TXT 文件及其压缩包（`.txt` / `.txt.xz` / `.zip` / `.7z`）以 **CC0 1.0 Universal** 贡献至公有领域，不保留任何权利：可自由使用、复制、修改、分发，无需署名或申请许可。数据整理自 Cloudflare 官方公开的 IP 段列表，使用时请自行遵守 Cloudflare 的相关条款。
+
+### 文档与插图：CC BY 4.0
+
+<p>
+  <img src="assets/badge-docs.svg" alt="文档许可：CC BY 4.0">
+</p>
+
+`README.md`（含 `assets/README.en.md`、`assets/README.ja.md`）以及 `assets/` 下的原创插图、徽章、预览图等文档采用 **CC BY 4.0** 授权：可自由复制、修改、分发与商用，但须保留署名（注明本仓库名称或链接），并说明是否做过修改。
 
 > 说明：MITNC-1.1 属于源码可用（source-available）的自定义许可，并非 OSI 认可的开源许可证。本仓库此前按 MIT 发布的提交（`f8025fc` 之前）仍按当时的 MIT 条款授权；按 MITNC-1.0 发布的快照仍适用 MITNC-1.0；自本次提交起适用 MITNC-1.1。
 

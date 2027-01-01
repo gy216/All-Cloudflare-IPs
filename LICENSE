@@ -117,25 +117,22 @@ NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE
 OR OTHER DEALINGS IN THE WORK.
+
 ---
 
-SCOPE OF LICENSE (project-specific addendum)
+LICENSE SCOPE / 许可范围
 
-This license applies only to the files authored by this project's copyright
-holder, including the Python scripts (api.py, generate_ipv6.py), the web
-checker (IP 段查询.html), README.md, and the original illustrations, badges
-and translated documents under assets/.
+This repository uses different licenses for different kinds of content:
 
-This license does NOT apply to the IP range data files under the
-"IP 段列表/" directory: all IP range TXT files and their compressed archives
-(.txt, .txt.xz, .zip, .7z) are NOT protected by and NOT licensed under this
-license.
+- CODE — MITNC-1.1 (MIT + No Capture License): api.py, generate_ipv6.py,
+  IP 段查询.html, and other program source files authored by the copyright
+  holder. See the MITNC-1.1 text above.
+- DATA — CC0 1.0 Universal: all files under "IP 段列表/" (IP range TXT files
+  and their .txt.xz / .zip / .7z archives). See LICENSE-DATA.
+- DOCS — CC BY 4.0: README.md, README translations, and the original
+  illustrations, badges, preview images and documents under assets/.
+  See LICENSE-DOCS.
 
-许可范围（补充说明）：
-
-本许可证仅保护本项目作者自行编写的文件，包括 Python 脚本（api.py、
-generate_ipv6.py）、网页检测工具（IP 段查询.html）、README.md，以及
-assets/ 目录下的原创插图、徽章与翻译文档等。
-
-"IP 段列表/" 目录下所有 IP 段 TXT 文件及其压缩文件（.txt、.txt.xz、
-.zip、.7z）不受本许可证保护，也不在本许可证的授权范围内。
+代码（api.py、generate_ipv6.py、IP 段查询.html 等程序源码）采用 MITNC-1.1；
+"IP 段列表/" 下的所有数据文件采用 CC0 1.0；README 与 assets/ 下的文档及原创
+插图采用 CC BY 4.0。各许可证全文分别见 LICENSE、LICENSE-DATA、LICENSE-DOCS。
