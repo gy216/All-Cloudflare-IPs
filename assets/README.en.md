@@ -52,7 +52,7 @@ This repository collects **official Cloudflare IPv4 / IPv6 range data**: **15 IP
 | `generate_ipv6.py` | ~12 KB | Python script that expands IPv6 ranges address by address locally (astronomical size if run in full — read the warning below first) |
 | `api.py` | ~21 KB | Local IP-check HTTP API (standard library only) returning Cloudflare membership, matched range, and every derivable property of an address |
 | `assets/` | ~320 KB | Banner, badges, tech-stack illustration, preview screenshot and translated READMEs used by the docs |
-| `LICENSE` | 5 KB | Full text of MITNC-1.0 (MIT + NO CLAUDE) |
+| `LICENSE` | 6 KB | Full text of MITNC-1.0 (MIT + NO CLAUDE), incl. scope note: covers author-written files only, not IP data |
 
 The four files for each IP version have identical content; download whichever format you need. **Do not extract different archives into the same directory** — same-named files will overwrite each other.
 
@@ -493,6 +493,8 @@ This project is licensed under **MITNC-1.0 (MIT + NO CLAUDE License)**; see [LIC
 - Built on the MIT license, granting ordinary users the rights to use, copy, modify, merge, publish, distribute, sublicense and sell the work free of charge;
 - Excludes Anthropic, PBC and its affiliates, employees/contractors/agents acting on their behalf, and automated systems owned or controlled by them such as Claude, Claude Code and ClaudeBot from accessing, copying, crawling, training on, fine-tuning, evaluating or otherwise using the work;
 - Any redistribution, sublicense or derivative work must retain the exclusion clause; violating Section 2 automatically terminates the breaching party's license.
+
+**License scope**: this license protects only files written by this project's author — Python scripts (`api.py`, `generate_ipv6.py`), `IP 段查询.html`, `README.md`, and the original illustrations, badges and translated documents under `assets/`. All IP range TXT files and their compressed archives (`.txt` / `.txt.xz` / `.zip` / `.7z`) under `IP 段列表/` are **not protected by and not licensed under** this license.
 
 > MITNC-1.0 is a source-available custom license, not an OSI-approved open-source license. Commits previously released under MIT (before `f8025fc`) remain under the MIT terms of that time; this change applies to new commits.
 

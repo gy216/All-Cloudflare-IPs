@@ -86,3 +86,26 @@ is furnished to do so, subject to the following conditions:
    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
    OR THE USE OR OTHER DEALINGS IN THE WORK.
+
+---
+
+SCOPE OF LICENSE (project-specific addendum)
+
+This license applies only to the files authored by this project's copyright
+holder, including the Python scripts (api.py, generate_ipv6.py), the web
+checker (IP 段查询.html), README.md, and the original illustrations, badges
+and translated documents under assets/.
+
+This license does NOT apply to the IP range data files under the
+"IP 段列表/" directory: all IP range TXT files and their compressed archives
+(.txt, .txt.xz, .zip, .7z) are NOT protected by and NOT licensed under this
+license.
+
+许可范围（补充说明）：
+
+本许可证仅保护本项目作者自行编写的文件，包括 Python 脚本（api.py、
+generate_ipv6.py）、网页检测工具（IP 段查询.html）、README.md，以及
+assets/ 目录下的原创插图、徽章与翻译文档等。
+
+"IP 段列表/" 目录下所有 IP 段 TXT 文件及其压缩文件（.txt、.txt.xz、
+.zip、.7z）不受本许可证保护，也不在本许可证的授权范围内。
