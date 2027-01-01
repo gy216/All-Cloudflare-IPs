@@ -15,6 +15,10 @@
 
 > 数据快照时间：2027-01-02　|　包含 IPv4 与 IPv6　|　仅供学习与技术参考，非 Cloudflare 官方项目
 
+<p align="center">
+  🌐 <b>简体中文</b> · <a href="assets/README.en.md">English</a> · <a href="assets/README.ja.md">日本語</a>
+</p>
+
 ## 🚀 快速开始
 
 1. **只想要 IPv4 地址列表** → 直接打开 TXT 直链：[CF IPv4 段列表.txt](https://raw.githubusercontent.com/gy216/All-Cloudflare-IPs/main/IP%20%E6%AE%B5%E5%88%97%E8%A1%A8/IPv4/CF%20IPv4%20%E6%AE%B5%E5%88%97%E8%A1%A8.txt)（约 21 MB；嫌大可以下同目录下的 xz / zip / 7z 压缩版）。
@@ -44,7 +48,9 @@
 | `IP 段列表/IPv6/CF IPv6 段列表.7z` | 342 B | 同一份 IPv6 txt 的 7z 压缩包 |
 | `generate_ipv6.py` | 约 12 KB | 本地逐地址生成 IPv6 列表的 Python 脚本（完整生成体量天文级，务必先看下文警告） |
 | `api.py` | 约 21 KB | 本地 IP 判断 HTTP API（仅用标准库），返回是否 Cloudflare、归属网段及地址的全部可推导属性 |
-| `assets/` | 约 320 KB | README 使用的横幅、徽章、技术栈插图与检测页预览图 |
+| `assets/` | 约 400 KB | README 使用的横幅、徽章、技术栈插图、检测页预览图，以及英文 / 日文翻译 README |
+| `assets/README.en.md` | 约 30 KB | English README（AI 翻译，可能滞后于中文版） |
+| `assets/README.ja.md` | 约 36 KB | 日本語 README（AI 翻訳、中国語版より遅れる場合あり） |
 | `LICENSE` | 5 KB | MITNC-1.0（MIT + NO CLAUDE）许可证全文 |
 
 同一 IP 版本的四个文件内容完全一致，按需选择一种下载即可；**不要重复解压到同一目录**，会互相覆盖同名文件。
@@ -66,7 +72,7 @@
 - **检测页**：纯 HTML + CSS + 原生 JavaScript，无框架、无构建步骤、无 `node_modules`，一个文件 17 KB。
 - **生成脚本**：`generate_ipv6.py` 只用 Python 3 标准库（`ipaddress`、`argparse`、`shutil` 等）。
 - **本地 API**：`api.py` 只用标准库（`http.server` / `ThreadingHTTPServer`），无需 Flask / FastAPI，一条命令把仓库变成 IP 查询服务。
-- **数据打包**：同一份 txt 同时提供 xz、zip、7z 三种格式，最小仅 260 B（IPv6） / 381 KB（IPv4）。
+- **数据打包**：同一份 txt 同时提供 xz、zip、7z 三种格式，最小仅 260 B（IPv6） / 373 KB（IPv4）。
 - **文档**：Markdown + 手写 SVG 插图，不依赖外部图床，离线也能完整显示。
 
 ## 📦 数据一览
